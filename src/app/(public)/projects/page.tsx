@@ -28,7 +28,7 @@ export default async function ProjectsPage() {
     return (
         <div className="pt-20">
             {/* Portfolio Header Section - Enhanced */}
-            <section className="relative py-14 sm:py-20 md:py-28 lg:py-32 overflow-hidden">
+            <section className="relative py-10 overflow-hidden">
                 {/* Background gradient */}
                 <div className="absolute inset-0 bg-gradient-to-br from-[var(--background)] via-[var(--background-secondary)] to-[var(--background)]" />
 
@@ -44,7 +44,7 @@ export default async function ProjectsPage() {
                     }}
                 />
 
-                <div className="container mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+                <div className="container px-5 sm:px-10 text-center relative z-10">
                     {/* Main heading with gradient text option */}
                     <h1
                         className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-bold mb-6 sm:mb-8 leading-tight"
@@ -72,8 +72,8 @@ export default async function ProjectsPage() {
             </section>
 
             {/* Projects Grid with Filters */}
-            <section className="section py-10 sm:py-16 md:py-20">
-                <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+            <section className="section py-10">
+                <div className="container px-5 sm:px-10">
                     <ProjectGrid
                         initialProjects={projectsResult.projects}
                         initialCategories={categories}

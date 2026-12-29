@@ -613,7 +613,7 @@ body::-webkit-scrollbar {
 
 /* Section Styles - Enhanced */
 .section {
-  padding: 6rem 0;
+  padding: 40px 0;
   position: relative;
 }
 
@@ -643,9 +643,16 @@ body::-webkit-scrollbar {
 
 /* Container */
 .container {
-  max-width: 1400px;
-  margin: 0 auto;
-  padding: 0 2rem;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0 40px;
+}
+
+@media (max-width: 639px) {
+  .container {
+    padding: 0 20px;
+  }
 }
 
 /* Badge Styles - Enhanced */

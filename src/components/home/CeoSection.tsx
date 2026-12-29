@@ -29,7 +29,7 @@ export default function CeoSection({ data }: CeoSectionProps) {
             <div className="blur-orb blur-orb-accent w-96 h-96 -top-48 -left-48" />
             <div className="blur-orb blur-orb-white w-64 h-64 top-1/2 right-0" />
 
-            <div className="container mx-auto px-6 lg:px-8 relative z-10">
+            <div className="container px-5 sm:px-10 relative z-10">
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
                     {/* CEO Photo */}
                     <motion.div

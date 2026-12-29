@@ -48,9 +48,9 @@ export default async function ProjectDetailPage({ params }: Props) {
     };
 
     return (
-        <div className="pt-20 min-h-screen pb-16 sm:pb-20">
+        <div className="pt-20 min-h-screen pb-10">
             {/* Back Button */}
-            <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-6">
+            <div className="container px-5 sm:px-10 py-10">
                 <Link
                     href="/projects"
                     className="inline-flex items-center gap-2 text-sm sm:text-base text-[var(--text-secondary)] hover:text-[var(--primary-accent)] transition-colors"
@@ -61,7 +61,7 @@ export default async function ProjectDetailPage({ params }: Props) {
             </div>
 
             {/* Hero Section */}
-            <section className="container mx-auto px-4 sm:px-6 lg:px-8">
+            <section className="container px-5 sm:px-10">
                 <div className="relative aspect-[4/3] sm:aspect-[16/9] lg:aspect-[21/9] rounded-xl sm:rounded-2xl overflow-hidden mb-6 sm:mb-8">
                     <Image
                         src={project.image_url}
@@ -85,7 +85,7 @@ export default async function ProjectDetailPage({ params }: Props) {
             </section>
 
             {/* Content Section */}
-            <section className="container mx-auto px-4 sm:px-6 lg:px-8">
+            <section className="container px-5 sm:px-10">
                 <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 lg:gap-12">
                     {/* Main Content */}
                     <div className="lg:col-span-2">
@@ -152,7 +152,7 @@ export default async function ProjectDetailPage({ params }: Props) {
 
             {/* Related Projects */}
             {relatedProjects.length > 0 && (
-                <section className="container mx-auto px-4 sm:px-6 lg:px-8 mt-14 sm:mt-20">
+                <section className="container px-5 sm:px-10 mt-14 sm:mt-20">
                     <div className="flex items-center justify-between mb-8">
                         <h2 className="text-2xl font-bold text-[var(--text-primary)]">
                             Related Projects

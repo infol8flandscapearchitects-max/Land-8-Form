@@ -62,12 +62,12 @@ const sections = [
 
 export default function PrivacyPolicyPage() {
     return (
-        <div className="pt-20 min-h-screen pb-16 sm:pb-24">
+        <div className="pt-20 min-h-screen pb-10">
             {/* Hero Header */}
-            <section className="relative py-14 sm:py-20 md:py-24 overflow-hidden">
+            <section className="relative py-10 overflow-hidden">
                 <div className="absolute inset-0 bg-gradient-to-br from-[var(--background)] via-[var(--background-secondary)] to-[var(--background)]" />
                 <div className="absolute top-0 left-1/4 w-72 sm:w-96 h-72 sm:h-96 bg-[var(--primary-accent)]/10 rounded-full blur-3xl pointer-events-none" />
-                <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10 max-w-4xl">
+                <div className="container mx-auto px-5 sm:px-10 relative z-10 max-w-4xl">
                     <Link
                         href="/"
                         className="inline-flex items-center gap-2 text-sm text-[var(--text-secondary)] hover:text-[var(--primary-accent)] transition-colors mb-6 sm:mb-8"
@@ -97,8 +97,8 @@ export default function PrivacyPolicyPage() {
             </section>
 
             {/* Content */}
-            <section className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-4xl">
-                <div className="glass rounded-2xl p-6 sm:p-8 md:p-12 space-y-8 sm:space-y-10">
+            <section className="container mx-auto px-5 sm:px-10 max-w-4xl">
+                <div className="glass rounded-2xl p-6 sm:p-10 space-y-8 sm:space-y-10">
                     {sections.map((section) => (
                         <div key={section.title} className="space-y-3">
                             <h2 className="text-xl sm:text-2xl font-bold text-[var(--text-primary)]">

@@ -69,8 +69,8 @@ export default function Footer({
                 <div className="absolute bottom-0 right-1/4 w-80 h-80 bg-[var(--primary-accent)]/3 rounded-full blur-3xl" />
             </div>
 
-            <div className="container mx-auto px-4 sm:px-6 lg:px-8 pt-16 sm:pt-24 lg:pt-32 pb-12 sm:pb-16 lg:pb-20 relative z-10">
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-8">
+            <div className="container px-5 sm:px-10 py-10 relative z-10">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-8 mt-10">
                     {/* Logo and Company Name */}
                     <motion.div
                         initial={{ opacity: 0, y: 20 }}

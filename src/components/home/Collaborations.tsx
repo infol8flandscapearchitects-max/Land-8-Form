@@ -16,7 +16,7 @@ export default function Collaborations({ collaborations }: CollaborationsProps) 
             {/* Decorative gradient overlay */}
             <div className="absolute inset-0 bg-gradient-to-r from-[var(--primary-accent)]/5 via-transparent to-[var(--primary-accent)]/5 pointer-events-none" />
 
-            <div className="container mx-auto px-6 lg:px-8 relative z-10">
+            <div className="container px-5 sm:px-10 relative z-10">
                 <motion.div
                     initial={{ opacity: 0, y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}

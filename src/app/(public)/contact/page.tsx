@@ -18,7 +18,7 @@ export default async function ContactPage() {
 
             {/* Header */}
             <section className="section pb-0">
-                <div className="container mx-auto px-6 lg:px-8">
+                <div className="container px-5 sm:px-10">
                     <div className="text-center max-w-3xl mx-auto">
                         <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-[var(--text-primary)] mb-6">
                             Contact Us
@@ -32,7 +32,7 @@ export default async function ContactPage() {
 
             {/* Contact Form and Info */}
             <section className="section">
-                <div className="container mx-auto px-6 lg:px-8">
+                <div className="container px-5 sm:px-10">
                     <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20">
                         {/* Contact Info */}
                         <div className="order-1 lg:order-1">
