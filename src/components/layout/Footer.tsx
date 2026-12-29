@@ -224,31 +224,33 @@ export default function Footer({
                     </motion.div>
                 </div>
 
+                {/* Legal Links (above horizontal line) */}
+                <div className="mt-12 sm:mt-16 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs sm:text-sm text-[var(--text-secondary)]">
+                    <Link
+                        href="/privacy"
+                        className="hover:text-[var(--primary-accent)] transition-colors"
+                    >
+                        Privacy Policy
+                    </Link>
+                    <span className="text-[var(--glass-border)] hidden sm:inline">•</span>
+                    <Link
+                        href="/terms"
+                        className="hover:text-[var(--primary-accent)] transition-colors"
+                    >
+                        Terms &amp; Conditions
+                    </Link>
+                </div>
+
                 {/* Copyright and Developer Credit */}
                 <motion.div
                     initial={{ opacity: 0 }}
                     whileInView={{ opacity: 1 }}
                     viewport={{ once: true }}
                     transition={{ duration: 0.6, delay: 0.3 }}
-                    className="mt-16 pt-8 border-t border-[var(--glass-border)]/50"
+                    className="mt-6 pt-8 border-t border-[var(--glass-border)]/50"
                 >
                     <div className="flex flex-col items-center justify-center gap-4 text-center pb-8 sm:pb-12">
                         <div className="w-20 h-0.5 bg-gradient-to-r from-transparent via-[var(--primary-accent)]/50 to-transparent rounded-full mb-2" />
-                        <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs sm:text-sm text-[var(--text-secondary)]">
-                            <Link
-                                href="/privacy"
-                                className="hover:text-[var(--primary-accent)] transition-colors"
-                            >
-                                Privacy Policy
-                            </Link>
-                            <span className="text-[var(--glass-border)] hidden sm:inline">•</span>
-                            <Link
-                                href="/terms"
-                                className="hover:text-[var(--primary-accent)] transition-colors"
-                            >
-                                Terms &amp; Conditions
-                            </Link>
-                        </div>
                         <p className="text-[var(--text-secondary)] text-sm">
                             © {currentYear} {companyName}. All rights reserved.
                         </p>
