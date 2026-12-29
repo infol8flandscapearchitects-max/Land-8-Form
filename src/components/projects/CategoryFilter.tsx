@@ -14,30 +14,25 @@ export default function CategoryFilter({
     selectedCategory,
     onSelectCategory,
 }: CategoryFilterProps) {
-    // Default categories if none from database
-    const defaultCategories: Partial<ProjectCategory>[] = [
-        { id: '1', name: 'Apartments', slug: 'apartments', display_order: 0, is_active: true },
-        { id: '2', name: 'Villas', slug: 'villas', display_order: 1, is_active: true },
-        { id: '3', name: 'Flats', slug: 'flats', display_order: 2, is_active: true },
-        { id: '4', name: 'Landscapes', slug: 'landscapes', display_order: 3, is_active: true },
-        { id: '5', name: 'Farmhouse', slug: 'farmhouse', display_order: 4, is_active: true },
-        { id: '6', name: 'Parks', slug: 'parks', display_order: 5, is_active: true },
-    ];
+    // Only display real categories from the database so filters always match real project IDs
+    const displayCategories = categories;
 
-    const displayCategories = categories.length > 0 ? categories : defaultCategories;
+    if (displayCategories.length === 0) {
+        return null;
+    }
 
     return (
-        <div className="overflow-x-auto pb-4 -mx-6 px-6 scrollbar-hide">
+        <div className="overflow-x-auto pb-3 -mx-4 px-4 sm:-mx-6 sm:px-6 scrollbar-hide">
             <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6 }}
-                className="flex items-center gap-3 min-w-max"
+                className="flex items-center gap-2 sm:gap-3 min-w-max"
             >
                 {/* All Tab */}
                 <button
                     onClick={() => onSelectCategory(null)}
-                    className={`px-6 py-3 rounded-full font-semibold text-sm transition-all duration-300 whitespace-nowrap ${selectedCategory === null
+                    className={`px-4 sm:px-6 py-2.5 sm:py-3 rounded-full font-semibold text-xs sm:text-sm transition-all duration-300 whitespace-nowrap ${selectedCategory === null
                         ? 'bg-[var(--primary-accent)] text-white shadow-lg shadow-[var(--primary-accent)]/30'
                         : 'bg-[var(--background)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--background-secondary)] border border-[var(--glass-border)]'
                         }`}
@@ -50,7 +45,7 @@ export default function CategoryFilter({
                     <button
                         key={category.id}
                         onClick={() => onSelectCategory(category.id || null)}
-                        className={`px-6 py-3 rounded-full font-semibold text-sm transition-all duration-300 whitespace-nowrap ${selectedCategory === category.id
+                        className={`px-4 sm:px-6 py-2.5 sm:py-3 rounded-full font-semibold text-xs sm:text-sm transition-all duration-300 whitespace-nowrap ${selectedCategory === category.id
                             ? 'bg-[var(--primary-accent)] text-white shadow-lg shadow-[var(--primary-accent)]/30'
                             : 'bg-[var(--background)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--background-secondary)] border border-[var(--glass-border)]'
                             }`}

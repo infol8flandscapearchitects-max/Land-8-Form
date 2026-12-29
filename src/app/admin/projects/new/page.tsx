@@ -132,7 +132,7 @@ export default function NewProjectPage() {
             </div>
 
             <form onSubmit={handleSubmit}>
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 320px', gap: '24px', alignItems: 'start' }}>
+                <div className="grid grid-cols-1 lg:grid-cols-[1fr_320px] gap-6 items-start">
                     {/* Main Content */}
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
                         <div className="admin-card">
@@ -271,7 +271,7 @@ export default function NewProjectPage() {
                     </div>
 
                     {/* Sidebar */}
-                    <div style={{ display: 'flex', flexDirection: 'column', gap: '24px', position: 'sticky', top: '88px' }}>
+                    <div className="flex flex-col gap-6 lg:sticky lg:top-[88px]">
                         <div className="admin-card">
                             <div className="admin-card-header">
                                 <h2 className="admin-card-title">Settings</h2>

@@ -42,7 +42,7 @@ export default function ProjectCard({ project, index = 0, categoryName }: Projec
                         src={project.image_url}
                         alt={project.title}
                         fill
-                        className="object-cover transition-all duration-700 grayscale group-hover:grayscale-0 group-hover:scale-110"
+                        className="object-cover transition-all duration-700 md:grayscale md:group-hover:grayscale-0 group-hover:scale-110"
                     />
 
                     {/* Gradient Overlay */}
@@ -74,7 +74,7 @@ export default function ProjectCard({ project, index = 0, categoryName }: Projec
                     </p>
 
                     {/* View Project Link */}
-                    <div className="mt-4 flex items-center gap-2 text-[var(--primary-accent)] font-medium text-sm opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                    <div className="mt-4 flex items-center gap-2 text-[var(--primary-accent)] font-medium text-sm md:opacity-0 md:group-hover:opacity-100 transition-opacity duration-300">
                         <span>View Project</span>
                         <ArrowUpRight size={16} className="transform group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
                     </div>

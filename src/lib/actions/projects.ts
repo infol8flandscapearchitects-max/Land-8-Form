@@ -11,7 +11,8 @@ export async function getProjects(filters?: ProjectFilters) {
     let query = supabase
         .from('projects')
         .select('*, category:project_categories(*)')
-        .order('display_order', { ascending: true });
+        .order('display_order', { ascending: true })
+        .order('created_at', { ascending: false });
 
     if (filters?.categoryId) {
         query = query.eq('category_id', filters.categoryId);
@@ -80,6 +81,7 @@ export async function addProject(input: ProjectInput) {
 
     revalidatePath('/admin/projects');
     revalidatePath('/projects');
+    revalidatePath('/projects/[id]', 'page');
     revalidatePath('/');
     return { success: true, data };
 }
@@ -102,6 +104,8 @@ export async function updateProject(id: string, input: Partial<ProjectInput>) {
     revalidatePath('/admin/projects');
     revalidatePath(`/admin/projects/${id}`);
     revalidatePath('/projects');
+    revalidatePath(`/projects/${id}`);
+    revalidatePath('/projects/[id]', 'page');
     revalidatePath('/');
     return { success: true, data };
 }
@@ -144,6 +148,8 @@ export async function deleteProject(id: string) {
 
     revalidatePath('/admin/projects');
     revalidatePath('/projects');
+    revalidatePath(`/projects/${id}`);
+    revalidatePath('/projects/[id]', 'page');
     revalidatePath('/');
     return { success: true };
 }

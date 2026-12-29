@@ -69,8 +69,8 @@ export default function Footer({
                 <div className="absolute bottom-0 right-1/4 w-80 h-80 bg-[var(--primary-accent)]/3 rounded-full blur-3xl" />
             </div>
 
-            <div className="container mx-auto px-6 lg:px-8 pt-32 pb-20 relative z-10">
-                <div className="grid grid-cols-1 lg:grid-cols-4 gap-12 lg:gap-8">
+            <div className="container mx-auto px-4 sm:px-6 lg:px-8 pt-16 sm:pt-24 lg:pt-32 pb-12 sm:pb-16 lg:pb-20 relative z-10">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-8">
                     {/* Logo and Company Name */}
                     <motion.div
                         initial={{ opacity: 0, y: 20 }}
@@ -79,8 +79,8 @@ export default function Footer({
                         transition={{ duration: 0.6 }}
                         className="flex flex-col items-center lg:items-start"
                     >
-                        <Link href="/" className="flex items-center gap-4 group mb-6">
-                            <div className="relative w-[300px] h-[150px] overflow-hidden rounded-xl flex items-center justify-center transition-all duration-300 group-hover:scale-110">
+                        <Link href="/" className="flex items-center gap-4 group mb-4 sm:mb-6">
+                            <div className="relative w-[220px] sm:w-[260px] lg:w-[300px] h-[110px] sm:h-[130px] lg:h-[150px] overflow-hidden rounded-xl flex items-center justify-center transition-all duration-300 group-hover:scale-105">
                                 {logoUrl ? (
                                     <Image
                                         src={logoUrl}
@@ -108,9 +108,9 @@ export default function Footer({
                     >
                         <h4 className="text-lg font-bold mb-6 text-[var(--text-primary)] relative">
                             Quick Links
-                            <span className="absolute -bottom-2 left-0 w-8 h-0.5 bg-gradient-to-r from-[var(--primary-accent)] to-transparent rounded-full" />
+                            <span className="absolute -bottom-2 left-1/2 -translate-x-1/2 lg:left-0 lg:translate-x-0 w-8 h-0.5 bg-gradient-to-r from-[var(--primary-accent)] to-transparent rounded-full" />
                         </h4>
-                        <nav className="flex flex-col gap-3">
+                        <nav className="flex flex-col items-center lg:items-start gap-3">
                             {quickLinks.map((link) => (
                                 <Link
                                     key={link.href}
@@ -133,9 +133,9 @@ export default function Footer({
                     >
                         <h4 className="text-lg font-bold mb-6 text-[var(--text-primary)] relative">
                             Contact Us
-                            <span className="absolute -bottom-2 left-0 w-8 h-0.5 bg-gradient-to-r from-[var(--primary-accent)] to-transparent rounded-full" />
+                            <span className="absolute -bottom-2 left-1/2 -translate-x-1/2 lg:left-0 lg:translate-x-0 w-8 h-0.5 bg-gradient-to-r from-[var(--primary-accent)] to-transparent rounded-full" />
                         </h4>
-                        <div className="space-y-4">
+                        <div className="space-y-4 w-full max-w-xs sm:max-w-none">
                             {contactInfo.phone && (
                                 <a
                                     href={`tel:${contactInfo.phone}`}
@@ -163,10 +163,10 @@ export default function Footer({
                                     href={`mailto:${contactInfo.email}`}
                                     className="flex items-center gap-3 text-[var(--text-secondary)] hover:text-[var(--primary-accent)] transition-all duration-300 group"
                                 >
-                                    <div className="w-8 h-8 rounded-lg bg-[var(--primary-accent)]/10 flex items-center justify-center group-hover:bg-[var(--primary-accent)]/20 transition-colors">
+                                    <div className="w-8 h-8 rounded-lg bg-[var(--primary-accent)]/10 flex items-center justify-center group-hover:bg-[var(--primary-accent)]/20 transition-colors flex-shrink-0">
                                         <Mail size={16} className="text-[var(--primary-accent)]" />
                                     </div>
-                                    <span>{contactInfo.email}</span>
+                                    <span className="break-all text-sm sm:text-base">{contactInfo.email}</span>
                                 </a>
                             )}
                             {contactInfo.address && (
@@ -195,9 +195,9 @@ export default function Footer({
                     >
                         <h4 className="text-lg font-bold mb-6 text-[var(--text-primary)] relative">
                             Follow Us
-                            <span className="absolute -bottom-2 left-0 w-8 h-0.5 bg-gradient-to-r from-[var(--primary-accent)] to-transparent rounded-full" />
+                            <span className="absolute -bottom-2 left-1/2 -translate-x-1/2 lg:left-auto lg:right-0 lg:translate-x-0 w-8 h-0.5 bg-gradient-to-r from-[var(--primary-accent)] to-transparent rounded-full" />
                         </h4>
-                        <div className="flex items-center gap-4">
+                        <div className="flex items-center justify-center lg:justify-end flex-wrap gap-3 sm:gap-4">
                             {socialLinks.map((link) => (
                                 <motion.a
                                     key={link.label}
@@ -232,13 +232,28 @@ export default function Footer({
                     transition={{ duration: 0.6, delay: 0.3 }}
                     className="mt-16 pt-8 border-t border-[var(--glass-border)]/50"
                 >
-                    <div className="flex flex-col items-center justify-center gap-4 text-center pb-16">
-                        <div className="w-20 h-0.5 bg-gradient-to-r from-transparent via-[var(--primary-accent)]/50 to-transparent rounded-full mb-3" />
+                    <div className="flex flex-col items-center justify-center gap-4 text-center pb-8 sm:pb-12">
+                        <div className="w-20 h-0.5 bg-gradient-to-r from-transparent via-[var(--primary-accent)]/50 to-transparent rounded-full mb-2" />
+                        <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs sm:text-sm text-[var(--text-secondary)]">
+                            <Link
+                                href="/privacy"
+                                className="hover:text-[var(--primary-accent)] transition-colors"
+                            >
+                                Privacy Policy
+                            </Link>
+                            <span className="text-[var(--glass-border)] hidden sm:inline">•</span>
+                            <Link
+                                href="/terms"
+                                className="hover:text-[var(--primary-accent)] transition-colors"
+                            >
+                                Terms &amp; Conditions
+                            </Link>
+                        </div>
                         <p className="text-[var(--text-secondary)] text-sm">
                             © {currentYear} {companyName}. All rights reserved.
                         </p>
-                        <p className="text-[var(--text-muted)] text-xs mb-8">
-                            Website designed & developed by <a href="https://www.pixenox.com" target="_blank" rel="noopener noreferrer" className="text-[var(--text-secondary)] hover:text-[var(--primary-accent)] transition-colors cursor-pointer">Pixenox solutions</a>
+                        <p className="text-[var(--text-muted)] text-xs mb-4">
+                            Website designed &amp; developed by <a href="https://www.pixenox.com" target="_blank" rel="noopener noreferrer" className="text-[var(--text-secondary)] hover:text-[var(--primary-accent)] transition-colors cursor-pointer">Pixenox solutions</a>
                         </p>
                     </div>
                 </motion.div>

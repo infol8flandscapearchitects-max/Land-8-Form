@@ -6,6 +6,8 @@ import { getProject, getProjects } from '@/lib/queries';
 import { ArrowLeft, Calendar, MapPin, Building2, ChevronLeft, ChevronRight } from 'lucide-react';
 import ProjectGallery from '@/components/projects/ProjectGallery';
 
+export const dynamic = 'force-dynamic';
+
 interface Props {
     params: Promise<{ id: string }>;
 }
@@ -46,12 +48,12 @@ export default async function ProjectDetailPage({ params }: Props) {
     };
 
     return (
-        <div className="pt-20 min-h-screen pb-20">
+        <div className="pt-20 min-h-screen pb-16 sm:pb-20">
             {/* Back Button */}
-            <div className="container mx-auto px-6 lg:px-8 py-6">
+            <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-6">
                 <Link
                     href="/projects"
-                    className="inline-flex items-center gap-2 text-[var(--text-secondary)] hover:text-[var(--primary-accent)] transition-colors"
+                    className="inline-flex items-center gap-2 text-sm sm:text-base text-[var(--text-secondary)] hover:text-[var(--primary-accent)] transition-colors"
                 >
                     <ArrowLeft size={18} />
                     Back to Projects
@@ -59,8 +61,8 @@ export default async function ProjectDetailPage({ params }: Props) {
             </div>
 
             {/* Hero Section */}
-            <section className="container mx-auto px-6 lg:px-8">
-                <div className="relative aspect-[21/9] rounded-2xl overflow-hidden mb-8">
+            <section className="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div className="relative aspect-[4/3] sm:aspect-[16/9] lg:aspect-[21/9] rounded-xl sm:rounded-2xl overflow-hidden mb-6 sm:mb-8">
                     <Image
                         src={project.image_url}
                         alt={project.title}
@@ -68,13 +70,13 @@ export default async function ProjectDetailPage({ params }: Props) {
                         className="object-cover"
                         priority
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
-                    <div className="absolute bottom-0 left-0 right-0 p-8 md:p-12">
-                        <h1 className="text-3xl md:text-5xl font-bold text-white mb-4">
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
+                    <div className="absolute bottom-0 left-0 right-0 p-5 sm:p-8 md:p-12">
+                        <h1 className="text-2xl sm:text-3xl md:text-5xl font-bold text-white mb-2 sm:mb-4 leading-tight">
                             {project.title}
                         </h1>
                         {project.short_description && (
-                            <p className="text-lg text-white/80 max-w-3xl">
+                            <p className="text-sm sm:text-base md:text-lg text-white/85 max-w-3xl line-clamp-3 sm:line-clamp-none">
                                 {project.short_description}
                             </p>
                         )}
@@ -83,8 +85,8 @@ export default async function ProjectDetailPage({ params }: Props) {
             </section>
 
             {/* Content Section */}
-            <section className="container mx-auto px-6 lg:px-8">
-                <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
+            <section className="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 lg:gap-12">
                     {/* Main Content */}
                     <div className="lg:col-span-2">
                         {project.description && (
@@ -150,7 +152,7 @@ export default async function ProjectDetailPage({ params }: Props) {
 
             {/* Related Projects */}
             {relatedProjects.length > 0 && (
-                <section className="container mx-auto px-6 lg:px-8 mt-20">
+                <section className="container mx-auto px-4 sm:px-6 lg:px-8 mt-14 sm:mt-20">
                     <div className="flex items-center justify-between mb-8">
                         <h2 className="text-2xl font-bold text-[var(--text-primary)]">
                             Related Projects

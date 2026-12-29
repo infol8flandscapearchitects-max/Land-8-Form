@@ -99,6 +99,7 @@ export async function getFeaturedProjects(): Promise<Project[]> {
         .select('*, category:project_categories(*)')
         .eq('is_featured', true)
         .order('display_order', { ascending: true })
+        .order('created_at', { ascending: false })
         .limit(6);
 
     if (error) {
@@ -112,7 +113,7 @@ export async function getFeaturedProjects(): Promise<Project[]> {
 export async function getProjects(
     categoryId?: string,
     status?: 'upcoming' | 'ongoing' | 'completed',
-    limit: number = 10,
+    limit?: number,
     offset: number = 0
 ): Promise<{ projects: Project[]; count: number }> {
     const supabase = await createClient();
@@ -129,9 +130,15 @@ export async function getProjects(
         query = query.eq('status', status);
     }
 
-    const { data, error, count } = await query
+    query = query
         .order('display_order', { ascending: true })
-        .range(offset, offset + limit - 1);
+        .order('created_at', { ascending: false });
+
+    if (limit !== undefined) {
+        query = query.range(offset, offset + limit - 1);
+    }
+
+    const { data, error, count } = await query;
 
     if (error) {
         console.error('Error fetching projects:', error);
