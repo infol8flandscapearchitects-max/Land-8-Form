@@ -6,6 +6,13 @@ export const metadata: Metadata = {
     description: 'Award-winning architecture firm specializing in sustainable design, residential, commercial, and landscape architecture. Creating spaces that inspire.',
     keywords: 'architecture, design, construction, sustainable architecture, residential, commercial, landscape design',
     authors: [{ name: 'LAND 8 FORM' }],
+    icons: {
+        icon: [
+            { url: '/lf-icon.png', type: 'image/png' },
+        ],
+        shortcut: '/lf-icon.png',
+        apple: '/lf-icon.png',
+    },
     openGraph: {
         title: 'LAND 8 FORM | Building Tomorrow\'s Vision',
         description: 'Award-winning architecture firm specializing in sustainable design and innovative architecture solutions.',

@@ -33,7 +33,7 @@ export default function ProjectCard({ project, index = 0, categoryName }: Projec
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: index * 0.1 }}
-                whileHover={{ y: -10 }}
+                whileHover={{ y: -2 }}
                 className="premium-card group cursor-pointer h-full"
             >
                 {/* Image Container */}

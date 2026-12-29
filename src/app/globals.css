@@ -238,7 +238,7 @@ body::-webkit-scrollbar {
 }
 
 .premium-card:hover {
-  transform: translateY(-8px);
+  transform: translateY(-2px);
   border-color: rgba(224, 123, 57, 0.3);
   box-shadow:
     0 20px 40px rgba(0, 0, 0, 0.4),
