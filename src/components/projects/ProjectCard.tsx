@@ -42,7 +42,7 @@ export default function ProjectCard({ project, index = 0, categoryName }: Projec
                         src={project.image_url}
                         alt={project.title}
                         fill
-                        className="object-cover transition-all duration-700 md:grayscale md:group-hover:grayscale-0 group-hover:scale-110"
+                        className="object-cover transition-all duration-700 md:grayscale md:group-hover:grayscale-0 group-hover:scale-[1.01]"
                     />
 
                     {/* Gradient Overlay */}

@@ -113,7 +113,7 @@ export default function FeaturedProjects({ projects }: FeaturedProjectsProps) {
                                             src={project.image_url}
                                             alt={project.title}
                                             fill
-                                            className="object-cover relative z-10 transition-all duration-700 md:grayscale md:group-hover:grayscale-0 group-hover:scale-110"
+                                            className="object-cover relative z-10 transition-all duration-700 md:grayscale md:group-hover:grayscale-0 group-hover:scale-[1.01]"
                                         />
                                         <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-white/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-20" />
                                     </div>
