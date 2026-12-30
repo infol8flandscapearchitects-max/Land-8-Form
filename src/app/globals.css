@@ -750,7 +750,7 @@ body::-webkit-scrollbar {
 
 /* Hero Overlay */
 .hero-overlay {
-  background: linear-gradient(180deg, rgba(45, 45, 45, 0.3) 0%, rgba(45, 45, 45, 0.6) 50%, rgba(45, 45, 45, 0.9) 100%);
+  background: transparent;
 }
 
 /* Timeline */

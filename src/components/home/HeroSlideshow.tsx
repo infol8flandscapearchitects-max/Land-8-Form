@@ -76,19 +76,21 @@ export default function HeroSlideshow({ slides }: HeroSlideshowProps) {
             <AnimatePresence mode="wait">
                 <motion.div
                     key={currentIndex}
-                    initial={{ opacity: 0, scale: 1.1 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    exit={{ opacity: 0, scale: 0.95 }}
-                    transition={{ duration: 0.8, ease: 'easeOut' }}
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.6, ease: 'easeOut' }}
                     className="absolute inset-0"
                 >
                     <Image
                         src={displaySlides[currentIndex].image_url}
                         alt={displaySlides[currentIndex].title || 'Hero image'}
                         fill
+                        sizes="100vw"
                         className="object-cover"
                         priority
-                        quality={90}
+                        quality={100}
+                        unoptimized
                     />
                     <div className="hero-overlay absolute inset-0" />
                 </motion.div>
@@ -106,12 +108,12 @@ export default function HeroSlideshow({ slides }: HeroSlideshowProps) {
                             transition={{ duration: 0.6, delay: 0.2 }}
                         >
                             {displaySlides[currentIndex].title && (
-                                <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold mb-6 text-white leading-tight">
+                                <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold mb-6 text-white leading-tight drop-shadow-[0_2px_12px_rgba(0,0,0,0.65)]">
                                     {displaySlides[currentIndex].title}
                                 </h1>
                             )}
                             {displaySlides[currentIndex].subtitle && (
-                                <p className="text-lg md:text-xl lg:text-2xl text-[var(--text-secondary)] max-w-3xl mx-auto">
+                                <p className="text-lg md:text-xl lg:text-2xl text-white/95 max-w-3xl mx-auto drop-shadow-[0_2px_8px_rgba(0,0,0,0.65)]">
                                     {displaySlides[currentIndex].subtitle}
                                 </p>
                             )}
