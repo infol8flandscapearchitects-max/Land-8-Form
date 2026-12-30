@@ -69,7 +69,7 @@ export default function Header({
                         {/* Logo from Admin */}
                         <Link href="/" className="flex items-center gap-0 group ml-0">
                             {logoUrl ? (
-                                <div className="relative w-[300px] h-[150px] overflow-hidden rounded-lg flex items-center justify-start transition-transform duration-300 group-hover:scale-105">
+                                <div className="relative w-[150px] h-[75px] md:w-[300px] md:h-[150px] overflow-hidden rounded-lg flex items-center justify-start transition-transform duration-300 group-hover:scale-105">
                                     <Image
                                         src={logoUrl}
                                         alt={companyName}
