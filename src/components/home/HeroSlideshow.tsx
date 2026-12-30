@@ -98,7 +98,7 @@ export default function HeroSlideshow({ slides }: HeroSlideshowProps) {
 
             {/* Content Overlay */}
             <div className="absolute inset-0 flex items-center justify-center">
-                <div className="container px-5 sm:px-10 text-center">
+                <div className="container px-[10px] sm:px-10 text-center">
                     <AnimatePresence mode="wait">
                         <motion.div
                             key={currentIndex}
@@ -131,7 +131,7 @@ export default function HeroSlideshow({ slides }: HeroSlideshowProps) {
                             setIsAutoPlaying(false);
                             setTimeout(() => setIsAutoPlaying(true), 10000);
                         }}
-                        className="absolute left-5 sm:left-10 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-black/30 backdrop-blur-md border border-white/20 flex items-center justify-center text-white hover:text-[var(--primary-accent)] hover:border-[var(--primary-accent)] hover:bg-black/50 transition-all duration-300 z-20"
+                        className="absolute left-[10px] sm:left-10 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-black/30 backdrop-blur-md border border-white/20 flex items-center justify-center text-white hover:text-[var(--primary-accent)] hover:border-[var(--primary-accent)] hover:bg-black/50 transition-all duration-300 z-20"
                         aria-label="Previous slide"
                     >
                         <ChevronLeft size={24} />
@@ -142,7 +142,7 @@ export default function HeroSlideshow({ slides }: HeroSlideshowProps) {
                             setIsAutoPlaying(false);
                             setTimeout(() => setIsAutoPlaying(true), 10000);
                         }}
-                        className="absolute right-5 sm:right-10 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-black/30 backdrop-blur-md border border-white/20 flex items-center justify-center text-white hover:text-[var(--primary-accent)] hover:border-[var(--primary-accent)] hover:bg-black/50 transition-all duration-300 z-20"
+                        className="absolute right-[10px] sm:right-10 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-black/30 backdrop-blur-md border border-white/20 flex items-center justify-center text-white hover:text-[var(--primary-accent)] hover:border-[var(--primary-accent)] hover:bg-black/50 transition-all duration-300 z-20"
                         aria-label="Next slide"
                     >
                         <ChevronRight size={24} />

@@ -42,7 +42,7 @@ export default async function AboutPage() {
         <div className="pt-20">
             {/* Section 1: Who Are We */}
             <section className="section">
-                <div className="container px-5 sm:px-10">
+                <div className="container px-[10px] sm:px-10">
                     <div className="max-w-4xl mx-auto text-center">
                         <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-[var(--text-primary)] mb-6">
                             {intro.heading}
@@ -59,7 +59,7 @@ export default async function AboutPage() {
 
             {/* Stats Section */}
             <section className="section pt-0">
-                <div className="container px-5 sm:px-10">
+                <div className="container px-[10px] sm:px-10">
                     <div className="grid grid-cols-2 lg:grid-cols-4 gap-6">
                         {stats.map((stat, index) => (
                             <div key={index} className="glass p-8 rounded-2xl text-center">
@@ -78,7 +78,7 @@ export default async function AboutPage() {
             {/* Office Gallery Section */}
             {officeGalleryImages.length > 0 && (
                 <section className="section bg-gradient-to-br from-[var(--background)] via-[var(--background-secondary)] to-[var(--background)]">
-                    <div className="container px-5 sm:px-10">
+                    <div className="container px-[10px] sm:px-10">
                         <div className="text-center mb-16">
                             <h2 className="section-title centered text-center mx-auto">
                                 Office Gallery
@@ -97,7 +97,7 @@ export default async function AboutPage() {
             {/* Team Members Section */}
             {teamMembers.length > 0 && (
                 <section className="section bg-[var(--background-secondary)]">
-                    <div className="container px-5 sm:px-10">
+                    <div className="container px-[10px] sm:px-10">
                         <div className="text-center mb-16">
                             <h2 className="section-title centered text-center mx-auto">
                                 Meet Our Team
@@ -138,7 +138,7 @@ export default async function AboutPage() {
                     {/* Decorative gradient overlay */}
                     <div className="absolute inset-0 bg-gradient-to-r from-[var(--primary-accent)]/5 via-transparent to-[var(--primary-accent)]/5 pointer-events-none" />
 
-                    <div className="container px-5 sm:px-10 relative z-10">
+                    <div className="container px-[10px] sm:px-10 relative z-10">
                         <div className="text-center mb-12">
                             <h2 className="section-title centered text-center mx-auto text-3xl md:text-4xl lg:text-5xl font-bold" style={{ fontFamily: '"Arial Rounded MT Bold", "Nunito", sans-serif' }}>
                                 Our Collaborations
@@ -168,8 +168,8 @@ export default async function AboutPage() {
                                 <div className="absolute left-0 top-0 bottom-0 w-16 bg-gradient-to-r from-[rgba(45,45,45,0.95)] to-transparent z-10 pointer-events-none" />
                                 <div className="absolute right-0 top-0 bottom-0 w-16 bg-gradient-to-l from-[rgba(45,45,45,0.95)] to-transparent z-10 pointer-events-none" />
 
-                                {/* Scrolling container - scrolls on hover */}
-                                <div className="flex animate-scroll-left py-4">
+                                {/* Scrolling container - continuous seamless loop */}
+                                <div className="flex w-max animate-scroll-continuous py-4">
                                     {/* First set of logos */}
                                     <div className="flex gap-12 items-center shrink-0 px-6">
                                         {collaborations.map((collab) => (
@@ -218,7 +218,7 @@ export default async function AboutPage() {
             {/* Join Team CTA Section - Premium Glossy */}
             {joinTeamCta && (
                 <section className="section bg-gradient-to-br from-[var(--background-secondary)] to-[var(--background)]">
-                    <div className="container px-5 sm:px-10">
+                    <div className="container px-[10px] sm:px-10">
                         <div className="max-w-4xl mx-auto">
                             <div className="relative rounded-3xl p-8 md:p-12 lg:p-16 text-center overflow-hidden
                                 bg-gradient-to-br from-[rgba(58,58,58,0.9)] via-[rgba(45,45,45,0.85)] to-[rgba(35,35,35,0.9)]

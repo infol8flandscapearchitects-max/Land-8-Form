@@ -119,17 +119,17 @@ body::-webkit-scrollbar {
 }
 
 .animate-scroll-left {
-  animation: scroll-left 10s linear infinite;
-  animation-play-state: paused;
+  width: max-content;
+  animation: scroll-left 20s linear infinite;
 }
 
-.animate-scroll-left:hover,
-.collaboration-section:hover .animate-scroll-left {
-  animation-play-state: running;
+.animate-scroll-left:hover {
+  animation-play-state: paused;
 }
 
 /* Continuous Auto-Scroll Animation (always running) */
 .animate-scroll-continuous {
+  width: max-content;
   animation: scroll-left 20s linear infinite;
 }
 
@@ -651,7 +651,7 @@ body::-webkit-scrollbar {
 
 @media (max-width: 639px) {
   .container {
-    padding: 0 20px;
+    padding: 0 10px;
   }
 }
 

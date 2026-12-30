@@ -44,7 +44,7 @@ export default async function ProjectsPage() {
                     }}
                 />
 
-                <div className="container px-5 sm:px-10 text-center relative z-10">
+                <div className="container px-[10px] sm:px-10 text-center relative z-10">
                     {/* Main heading with gradient text option */}
                     <h1
                         className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-bold mb-6 sm:mb-8 leading-tight"
@@ -73,7 +73,7 @@ export default async function ProjectsPage() {
 
             {/* Projects Grid with Filters */}
             <section className="section py-10">
-                <div className="container px-5 sm:px-10">
+                <div className="container px-[10px] sm:px-10">
                     <ProjectGrid
                         initialProjects={projectsResult.projects}
                         initialCategories={categories}

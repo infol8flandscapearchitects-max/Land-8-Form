@@ -53,7 +53,7 @@ export default async function CareersPage() {
         <div className="pt-20 min-h-[80vh]">
             {/* Header */}
             <section className="section pb-0">
-                <div className="container px-5 sm:px-10">
+                <div className="container px-[10px] sm:px-10">
                     <div className="text-center max-w-3xl mx-auto mb-16">
                         <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-[var(--text-primary)] mb-6">
                             Build Your Future With Us
@@ -67,7 +67,7 @@ export default async function CareersPage() {
 
             {/* Hiring Status Banner */}
             <section className="section pt-0">
-                <div className="container px-5 sm:px-10">
+                <div className="container px-[10px] sm:px-10">
                     <div className="max-w-2xl mx-auto">
                         <div className={`glass p-8 rounded-2xl text-center ${isHiring ? 'border-2 border-green-500' : 'border border-[var(--glass-border)]'}`}>
                             {isHiring ? (
@@ -107,7 +107,7 @@ export default async function CareersPage() {
             {/* Job Positions - Only shown when hiring is enabled */}
             {isHiring && jobPositions.length > 0 && (
                 <section className="section">
-                    <div className="container px-5 sm:px-10">
+                    <div className="container px-[10px] sm:px-10">
                         <div className="text-center mb-12">
                             <h2 className="text-3xl md:text-4xl font-bold text-[var(--text-primary)] mb-4" style={{ fontFamily: "'Arial Rounded MT Bold', 'Helvetica Rounded', Arial, sans-serif" }}>
                                 Open Positions
@@ -184,7 +184,7 @@ export default async function CareersPage() {
 
             {/* Why Join Us */}
             <section className="section bg-[var(--background-secondary)]">
-                <div className="container px-5 sm:px-10">
+                <div className="container px-[10px] sm:px-10">
                     <div className="text-center mb-12">
                         <h2 className="section-title centered text-center mx-auto">
                             Why Join LAND 8 FORM?
@@ -212,7 +212,7 @@ export default async function CareersPage() {
             {/* General Inquiries (only show when hiring) */}
             {isHiring && (
                 <section className="section">
-                    <div className="container px-5 sm:px-10">
+                    <div className="container px-[10px] sm:px-10">
                         <div className="max-w-2xl mx-auto text-center">
                             <div className="glass p-8 rounded-2xl">
                                 <h3 className="text-xl font-bold text-[var(--text-primary)] mb-4">

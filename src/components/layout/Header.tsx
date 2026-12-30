@@ -64,7 +64,7 @@ export default function Header({
                     boxShadow: isScrolled ? '0 4px 30px rgba(0, 0, 0, 0.3)' : 'none',
                 }}
             >
-                <div className="container px-5 sm:px-10">
+                <div className="container px-[10px] sm:px-10">
                     <nav className="flex items-center justify-between h-20">
                         {/* Logo from Admin */}
                         <Link href="/" className="flex items-center gap-0 group ml-0">

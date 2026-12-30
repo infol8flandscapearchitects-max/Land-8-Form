@@ -52,7 +52,7 @@ export default async function StaffPage() {
         <div className="pt-20">
             {/* Section 1: CEO Spotlight - Uses same ceo_section as home page */}
             <section className="section">
-                <div className="container px-5 sm:px-10">
+                <div className="container px-[10px] sm:px-10">
                     <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
                         <div className="relative">
                             <div className="relative aspect-[4/5] max-w-lg mx-auto lg:mx-0">
@@ -94,7 +94,7 @@ export default async function StaffPage() {
 
             {/* Section 2: Team */}
             <section className="section bg-[var(--background-secondary)]">
-                <div className="container px-5 sm:px-10">
+                <div className="container px-[10px] sm:px-10">
                     <div className="max-w-3xl mx-auto text-center mb-16">
                         <span className="inline-block text-[var(--primary-accent)] font-semibold text-sm uppercase tracking-wider mb-4">
                             Our Team
@@ -140,7 +140,7 @@ export default async function StaffPage() {
 
             {/* Section 3: Join Team CTA */}
             <section className="section">
-                <div className="container px-5 sm:px-10">
+                <div className="container px-[10px] sm:px-10">
                     <div className="max-w-2xl mx-auto text-center glass p-12 rounded-3xl">
                         <h2 className="text-3xl font-bold text-[var(--text-primary)] mb-4">
                             {ctaData.heading}

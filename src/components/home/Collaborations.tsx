@@ -16,7 +16,7 @@ export default function Collaborations({ collaborations }: CollaborationsProps) 
             {/* Decorative gradient overlay */}
             <div className="absolute inset-0 bg-gradient-to-r from-[var(--primary-accent)]/5 via-transparent to-[var(--primary-accent)]/5 pointer-events-none" />
 
-            <div className="container px-5 sm:px-10 relative z-10">
+            <div className="container px-[10px] sm:px-10 relative z-10">
                 <motion.div
                     initial={{ opacity: 0, y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
@@ -61,8 +61,8 @@ export default function Collaborations({ collaborations }: CollaborationsProps) 
                         <div className="absolute left-0 top-0 bottom-0 w-16 bg-gradient-to-r from-[rgba(45,45,45,0.95)] to-transparent z-10 pointer-events-none" />
                         <div className="absolute right-0 top-0 bottom-0 w-16 bg-gradient-to-l from-[rgba(45,45,45,0.95)] to-transparent z-10 pointer-events-none" />
 
-                        {/* Scrolling container - continuous scroll */}
-                        <div className="flex animate-scroll-continuous py-4">
+                        {/* Scrolling container - continuous seamless loop */}
+                        <div className="flex w-max animate-scroll-continuous py-4">
                             {/* First set of logos */}
                             <div className="flex gap-12 items-center shrink-0 px-6">
                                 {collaborations.map((collab) => (

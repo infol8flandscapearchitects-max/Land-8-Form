@@ -30,7 +30,7 @@ export default function LearnMore({ data }: LearnMoreProps) {
             <div className="blur-orb blur-orb-accent w-96 h-96 top-1/2 -right-48" />
             <div className="blur-orb blur-orb-white w-64 h-64 bottom-0 left-1/4" />
 
-            <div className="container px-5 sm:px-10 relative z-10">
+            <div className="container px-[10px] sm:px-10 relative z-10">
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
                     {/* Content */}
                     <motion.div
