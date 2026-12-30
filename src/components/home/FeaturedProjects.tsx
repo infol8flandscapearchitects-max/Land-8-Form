@@ -107,7 +107,7 @@ export default function FeaturedProjects({ projects }: FeaturedProjectsProps) {
                             transition={{ duration: 0.6, delay: index * 0.1 }}
                         >
                             <Link href={`/projects/${project.id}`}>
-                                <article className="glossy-card group cursor-pointer hover:scale-[1.02] transition-transform duration-300 h-full">
+                                <article className="glossy-card group cursor-pointer hover:-translate-y-[2px] transition-transform duration-300 h-full">
                                     <div className="relative aspect-[4/3] img-zoom overflow-hidden rounded-t-[1.5rem]">
                                         <Image
                                             src={project.image_url}

@@ -1,6 +1,6 @@
 'use server';
 
-import { createClient } from '@/lib/supabase/server';
+import { createClient, createServiceClient } from '@/lib/supabase/server';
 import { ContactInfo, ContactInfoInput, ContactSubmissionInput, HiringStatusInput } from '@/lib/types/database';
 import { revalidatePath } from 'next/cache';
 
@@ -138,20 +138,30 @@ export async function updateContactInfo(input: Partial<ContactInfoInput>) {
 
 // Contact Submissions
 export async function submitContactForm(input: ContactSubmissionInput) {
-    const supabase = await createClient();
+    // Use service role client on the server when available so public form
+    // submissions are not blocked by missing anon RLS policies; otherwise fall
+    // back to the anon client without .select() (anon cannot SELECT submissions).
+    const supabase = process.env.SUPABASE_SERVICE_ROLE_KEY
+        ? await createServiceClient()
+        : await createClient();
 
-    const { data, error } = await supabase
+    const { error } = await supabase
         .from('contact_submissions')
-        .insert(input as never)
-        .select()
-        .single();
+        .insert({
+            name: input.name?.trim() || '',
+            email: input.email?.trim() || '',
+            phone: input.phone?.trim() || '',
+            alternative_phone: input.alternative_phone?.trim() || null,
+            subject: input.subject?.trim() || '',
+            message: input.message?.trim() || '',
+        } as never);
 
     if (error) {
         console.error('Error submitting contact form:', error);
         return { success: false, error: error.message };
     }
 
-    return { success: true, data };
+    return { success: true };
 }
 
 export async function getContactSubmissions(unreadOnly = false) {
