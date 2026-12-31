@@ -99,8 +99,8 @@ export default function TeamGrid({ members }: TeamGridProps) {
                         aria-modal="true"
                         aria-labelledby="team-popup-name"
                     >
-                        {/* .team_popup_scroll padding: 60px 20px 100px */}
-                        <div className="min-h-full w-full px-[10px] sm:px-[20px] pt-[60px] pb-[100px] flex items-start justify-center">
+                        {/* .team_popup_scroll padding: 60px 40px 80px */}
+                        <div className="min-h-full w-full px-[10px] sm:px-[40px] pt-[60px] pb-[80px] flex items-start justify-center">
                             {/* .col-12 container max-w-[1184px] */}
                             <motion.div
                                 initial={{ opacity: 0, y: 20 }}

@@ -15,6 +15,7 @@ interface HeaderProps {
 
 const navItems = [
     { name: 'Home', href: '/' },
+    { name: 'Work', href: '/work' },
     { name: 'Projects', href: '/projects' },
     { name: 'About', href: '/about' },
     { name: 'Careers', href: '/careers' },

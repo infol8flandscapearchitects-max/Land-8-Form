@@ -112,7 +112,7 @@ export default async function AboutPage() {
 
             {/* Collaborations Section - Premium Style */}
             {collaborations.length > 0 && (
-                <section className="section collaboration-section relative overflow-hidden bg-[#000000]">
+                <section className="section collaboration-section relative overflow-hidden bg-gradient-to-br from-[#3a3a3a] via-[#2d2d2d] to-[#252525]">
                     {/* Decorative gradient overlay */}
                     <div className="absolute inset-0 bg-gradient-to-r from-[var(--primary-accent)]/5 via-transparent to-[var(--primary-accent)]/5 pointer-events-none" />
 
@@ -128,7 +128,7 @@ export default async function AboutPage() {
 
                         {/* Glossy Container for Logo Marquee */}
                         <div className="relative rounded-2xl p-6 overflow-hidden
-                            bg-[#000000]
+                            bg-gradient-to-br from-[rgba(58,58,58,0.6)] via-[rgba(45,45,45,0.5)] to-[rgba(35,35,35,0.6)]
                             backdrop-blur-xl border border-[rgba(255,255,255,0.08)]
                             shadow-[0_8px_32px_0_rgba(0,0,0,0.3),inset_0_1px_0_0_rgba(255,255,255,0.06)]">
 
@@ -143,8 +143,8 @@ export default async function AboutPage() {
                             {/* Auto-Scrolling Logo Marquee */}
                             <div className="relative overflow-hidden">
                                 {/* Gradient overlays for fade effect */}
-                                <div className="absolute left-0 top-0 bottom-0 w-16 bg-gradient-to-r from-[#000000] to-transparent z-10 pointer-events-none" />
-                                <div className="absolute right-0 top-0 bottom-0 w-16 bg-gradient-to-l from-[#000000] to-transparent z-10 pointer-events-none" />
+                                <div className="absolute left-0 top-0 bottom-0 w-16 bg-gradient-to-r from-[rgba(45,45,45,0.95)] to-transparent z-10 pointer-events-none" />
+                                <div className="absolute right-0 top-0 bottom-0 w-16 bg-gradient-to-l from-[rgba(45,45,45,0.95)] to-transparent z-10 pointer-events-none" />
 
                                 {/* Scrolling container - continuous seamless loop */}
                                 <div className="flex w-max animate-scroll-continuous py-4">
@@ -199,7 +199,7 @@ export default async function AboutPage() {
                     <div className="container px-[10px] sm:px-10">
                         <div className="max-w-4xl mx-auto">
                             <div className="relative rounded-3xl p-8 md:p-12 lg:p-16 text-center overflow-hidden
-                                bg-[#000000]
+                                bg-gradient-to-br from-[rgba(58,58,58,0.9)] via-[rgba(45,45,45,0.85)] to-[rgba(35,35,35,0.9)]
                                 backdrop-blur-xl border border-[rgba(255,255,255,0.15)]
                                 shadow-[0_8px_32px_0_rgba(0,0,0,0.4),inset_0_1px_0_0_rgba(255,255,255,0.1),inset_0_-1px_0_0_rgba(0,0,0,0.2)]
                             ">
