@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { getTeamMembers, getAboutIntro, getCollaborations, getPracticeTimeline, getCeoSection, getJoinTeamCta, getSiteStats, getOfficeGalleryImages } from '@/lib/queries';
 import { ArrowRight } from 'lucide-react';
 import OfficeGallery from '@/components/about/OfficeGallery';
+import TeamGrid from '@/components/about/TeamGrid';
 
 export const metadata: Metadata = {
     title: 'About Us | LAND 8 FORM',
@@ -97,51 +98,14 @@ export default async function AboutPage() {
             {/* Team Members Section */}
             {teamMembers.length > 0 && (
                 <section className="section bg-[var(--background-secondary)]">
-                    <div className="w-full px-[10px] sm:px-[30px]">
+                    <div className="w-full px-[10px] sm:px-10">
                         <div className="text-center mb-10">
                             <h2 className="section-title centered text-center mx-auto">
                                 Meet Our Team
                             </h2>
                         </div>
 
-                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-[20px] py-[20px] w-full items-start">
-                            {[0, 1, 2, 3].map((colIndex) => {
-                                const colMembers = teamMembers.filter((_, idx) => idx % 4 === colIndex);
-                                const offsetClass =
-                                    colIndex === 1
-                                        ? 'lg:pt-28'
-                                        : colIndex === 3
-                                            ? 'lg:pt-24'
-                                            : 'lg:pt-10';
-
-                                return (
-                                    <div key={colIndex} className={`flex flex-col gap-[20px] w-full ${offsetClass}`}>
-                                        {colMembers.map((member) => (
-                                            <div key={member.id} className="card overflow-hidden group w-full">
-                                                <div className="relative aspect-[3/4] overflow-hidden">
-                                                    <Image
-                                                        src={member.photo_url || '/placeholder-person.jpg'}
-                                                        alt={member.name}
-                                                        fill
-                                                        className="object-cover transition-transform duration-500 group-hover:scale-[1.01]"
-                                                    />
-                                                    <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent" />
-                                                    <div className="absolute bottom-0 left-0 right-0 p-5 text-white">
-                                                        <h3 className="text-[20px] font-bold mb-1 leading-snug">{member.name}</h3>
-                                                        <p className="text-[var(--primary-accent)] text-sm sm:text-base font-medium">{member.position}</p>
-                                                    </div>
-                                                </div>
-                                                {member.bio && (
-                                                    <div className="p-4">
-                                                        <p className="text-[var(--text-secondary)] text-sm leading-relaxed">{member.bio}</p>
-                                                    </div>
-                                                )}
-                                            </div>
-                                        ))}
-                                    </div>
-                                );
-                            })}
-                        </div>
+                        <TeamGrid members={teamMembers} />
                     </div>
                 </section>
             )}
