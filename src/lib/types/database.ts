@@ -76,6 +76,7 @@ export interface ProjectCategory {
     id: string;
     name: string;
     slug: string;
+    image_url?: string | null;
     display_order: number;
     is_active: boolean;
     created_at: string;

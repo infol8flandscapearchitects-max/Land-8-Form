@@ -9,7 +9,14 @@ export const metadata: Metadata = {
     description: 'Explore our portfolio of architectural achievements including apartments, villas, commercial spaces, landscapes, and more.',
 };
 
-export default async function ProjectsPage() {
+interface ProjectsPageProps {
+    searchParams: Promise<{ category?: string }>;
+}
+
+export default async function ProjectsPage({ searchParams }: ProjectsPageProps) {
+    const resolvedSearchParams = await searchParams;
+    const initialCategory = resolvedSearchParams?.category || null;
+
     // Fetch data from Supabase
     const [projectsResult, categories, portfolioHeader] = await Promise.all([
         getProjects(),
@@ -78,6 +85,7 @@ export default async function ProjectsPage() {
                         initialProjects={projectsResult.projects}
                         initialCategories={categories}
                         projectsPerPage={header.default_items_count || 10}
+                        initialSelectedCategory={initialCategory}
                     />
                 </div>
             </section>

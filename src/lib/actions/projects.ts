@@ -214,6 +214,7 @@ export async function addProjectCategory(input: ProjectCategoryInput) {
 
     revalidatePath('/admin/projects/categories');
     revalidatePath('/projects');
+    revalidatePath('/work');
     return { success: true, data };
 }
 
@@ -234,6 +235,7 @@ export async function updateProjectCategory(id: string, input: Partial<ProjectCa
 
     revalidatePath('/admin/projects/categories');
     revalidatePath('/projects');
+    revalidatePath('/work');
     return { success: true, data };
 }
 
@@ -252,6 +254,7 @@ export async function deleteProjectCategory(id: string) {
 
     revalidatePath('/admin/projects/categories');
     revalidatePath('/projects');
+    revalidatePath('/work');
     return { success: true };
 }
 

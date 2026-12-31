@@ -12,6 +12,7 @@ interface ProjectGridProps {
     initialProjects: Project[];
     initialCategories: ProjectCategory[];
     projectsPerPage?: number;
+    initialSelectedCategory?: string | null;
 }
 
 type ProjectStatus = 'upcoming' | 'ongoing' | 'completed';
@@ -20,10 +21,11 @@ export default function ProjectGrid({
     initialProjects,
     initialCategories,
     projectsPerPage = 10,
+    initialSelectedCategory = null,
 }: ProjectGridProps) {
     const [projects] = useState<Project[]>(initialProjects);
     const [categories] = useState<ProjectCategory[]>(initialCategories);
-    const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
+    const [selectedCategory, setSelectedCategory] = useState<string | null>(initialSelectedCategory);
     const [selectedStatus, setSelectedStatus] = useState<ProjectStatus | null>(null);
     const [isLoading] = useState(false);
 

@@ -60,7 +60,7 @@ const navigation: NavGroup[] = [
         title: 'Projects',
         items: [
             { label: 'All Projects', href: '/admin/projects', icon: <FolderKanban size={18} /> },
-            { label: 'Categories', href: '/admin/projects/categories', icon: <Layers size={18} /> },
+            { label: 'Work', href: '/admin/projects/categories', icon: <Layers size={18} /> },
             { label: 'Portfolio Header', href: '/admin/projects/header', icon: <SlidersHorizontal size={18} /> },
         ],
     },
