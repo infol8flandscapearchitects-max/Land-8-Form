@@ -77,14 +77,28 @@
   width: 100%;
   aspect-ratio: 5 / 4;
   overflow: hidden;
-  background-color: #0d0d0d;
+  background-color: #000000;
+}
+
+/* Starts cropped in the center and expands outward to fill the card */
+.clipLayer {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  clip-path: inset(14% 14% 14% 14%);
+  transition: clip-path 950ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: clip-path;
+}
+
+.rowVisible .clipLayer {
+  clip-path: inset(0% 0% 0% 0%);
 }
 
 .revealLayer {
   position: relative;
   width: 100%;
   height: 100%;
-  transform: scale(1.12);
+  transform: scale(1.18);
   transform-origin: center center;
   transition: transform 950ms cubic-bezier(0.22, 1, 0.36, 1);
   will-change: transform;
@@ -119,35 +133,59 @@
   object-position: center;
 }
 
+.scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.68) 0%,
+    rgba(0, 0, 0, 0.22) 38%,
+    rgba(0, 0, 0, 0) 65%
+  );
+  pointer-events: none;
+  z-index: 2;
+}
+
 .captionWrap {
-  padding-top: 16px;
-  padding-bottom: 12px;
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 0 29px 21px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  z-index: 3;
+  pointer-events: none;
 }
 
 .caption {
   font-size: clamp(28px, 2.6vw, 40px);
-  line-height: 1.2;
-  font-weight: 600;
+  line-height: 1.15;
+  font-weight: 500;
   color: #ffffff;
   margin: 0;
-  transition: color 250ms ease;
+}
+
+.arrow {
+  flex-shrink: 0;
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  margin-bottom: 6px;
+  transform: translateX(0);
+  transition: transform 380ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .cardLink:hover .caption {
-    color: var(--primary-accent, #e07b39);
+  .cardLink:hover .arrow {
+    transform: translateX(6px);
   }
 }
 
-.cardLink:focus-visible .caption {
-  color: var(--primary-accent, #e07b39);
-}
-
-.meta {
-  font-size: 16px;
-  line-height: 1.4;
-  color: rgba(255, 255, 255, 0.65);
-  margin: 6px 0 0 0;
+.cardLink:focus-visible .arrow {
+  transform: translateX(6px);
 }
 
 .emptyState {
@@ -179,8 +217,7 @@
   }
 
   .captionWrap {
-    padding-top: 12px;
-    padding-bottom: 8px;
+    padding: 0 18px 16px;
   }
 }
 
@@ -188,6 +225,12 @@
   .row {
     opacity: 1;
     transition: none;
+  }
+
+  .clipLayer {
+    clip-path: none;
+    transition: none;
+    will-change: auto;
   }
 
   .revealLayer {
@@ -203,11 +246,13 @@
   }
 
   .cardLink:hover .hoverLayer,
-  .cardLink:focus-visible .hoverLayer {
+  .cardLink:focus-visible .hoverLayer,
+  .cardLink:hover .arrow,
+  .cardLink:focus-visible .arrow {
     transform: none;
   }
 
-  .caption {
+  .arrow {
     transition: none;
   }
 }

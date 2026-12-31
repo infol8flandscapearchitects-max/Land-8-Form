@@ -59,11 +59,6 @@ function WorkRow({
         >
             {rowProjects.map((project, itemIndex) => {
                 const isAboveFold = rowIndex === 0;
-                const categoryLabel = project.category?.name;
-                const statusLabel = project.status
-                    ? project.status.charAt(0).toUpperCase() + project.status.slice(1)
-                    : null;
-                const metaText = [categoryLabel, statusLabel].filter(Boolean).join(' · ');
 
                 return (
                     <article key={project.id}>
@@ -72,22 +67,39 @@ function WorkRow({
                             className={styles.cardLink}
                         >
                             <div className={styles.frame}>
-                                <div className={styles.revealLayer}>
-                                    <div className={styles.hoverLayer}>
-                                        <Image
-                                            src={project.image_url}
-                                            alt={project.title}
-                                            fill
-                                            sizes="(max-width: 760px) 100vw, 50vw"
-                                            className={styles.image}
-                                            priority={isAboveFold && itemIndex < 2}
-                                        />
+                                <div className={styles.clipLayer}>
+                                    <div className={styles.revealLayer}>
+                                        <div className={styles.hoverLayer}>
+                                            <Image
+                                                src={project.image_url}
+                                                alt={project.title}
+                                                fill
+                                                sizes="(max-width: 760px) 100vw, 50vw"
+                                                className={styles.image}
+                                                priority={isAboveFold && itemIndex < 2}
+                                            />
+                                        </div>
+                                    </div>
+                                    <div className={styles.scrim} aria-hidden="true" />
+                                    <div className={styles.captionWrap}>
+                                        <h2 className={styles.caption}>{project.title}</h2>
+                                        <span className={styles.arrow} aria-hidden="true">
+                                            <svg
+                                                width="42"
+                                                height="14"
+                                                viewBox="0 0 42 14"
+                                                fill="none"
+                                                xmlns="http://www.w3.org/2000/svg"
+                                            >
+                                                <path
+                                                    d="M0 7H40M40 7L34 1M40 7L34 13"
+                                                    stroke="currentColor"
+                                                    strokeWidth="1.25"
+                                                />
+                                            </svg>
+                                        </span>
                                     </div>
                                 </div>
-                            </div>
-                            <div className={styles.captionWrap}>
-                                <h2 className={styles.caption}>{project.title}</h2>
-                                {metaText && <p className={styles.meta}>{metaText}</p>}
                             </div>
                         </Link>
                     </article>
