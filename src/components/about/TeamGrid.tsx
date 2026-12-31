@@ -93,7 +93,7 @@ export default function TeamGrid({ members }: TeamGridProps) {
                         animate={{ opacity: 1 }}
                         exit={{ opacity: 0 }}
                         transition={{ duration: 0.25 }}
-                        className="fixed inset-0 z-[200] bg-[#1e2623]/98 overflow-y-auto"
+                        className="fixed inset-0 z-[200] bg-[#000000] overflow-y-auto"
                         onClick={() => setSelectedMember(null)}
                         role="dialog"
                         aria-modal="true"

@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
@@ -27,17 +27,41 @@ export default function Header({
     companyNameColor = '#CC5500'
 }: HeaderProps) {
     const [isScrolled, setIsScrolled] = useState(false);
+    const [isHidden, setIsHidden] = useState(false);
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+    const lastScrollY = useRef(0);
+    const ticking = useRef(false);
     const pathname = usePathname();
 
     useEffect(() => {
         const handleScroll = () => {
-            setIsScrolled(window.scrollY > 20);
+            if (ticking.current) return;
+            ticking.current = true;
+
+            window.requestAnimationFrame(() => {
+                const currentY = window.scrollY;
+                const delta = currentY - lastScrollY.current;
+
+                setIsScrolled(currentY > 20);
+
+                if (currentY <= 80) {
+                    setIsHidden(false);
+                } else if (delta > 6 && !isMobileMenuOpen) {
+                    // Content scrolling up (user scrolling down) -> slide header up
+                    setIsHidden(true);
+                } else if (delta < -6) {
+                    // User scrolling back toward top -> show header
+                    setIsHidden(false);
+                }
+
+                lastScrollY.current = currentY;
+                ticking.current = false;
+            });
         };
 
-        window.addEventListener('scroll', handleScroll);
+        window.addEventListener('scroll', handleScroll, { passive: true });
         return () => window.removeEventListener('scroll', handleScroll);
-    }, []);
+    }, [isMobileMenuOpen]);
 
     useEffect(() => {
         if (isMobileMenuOpen) {
@@ -49,18 +73,17 @@ export default function Header({
 
     return (
         <>
-            <motion.header
-                initial={{ y: -100 }}
-                animate={{ y: 0 }}
-                transition={{ duration: 0.6, ease: 'easeOut' }}
-                className="fixed top-0 left-0 right-0 z-[100] transition-all duration-300"
+            <header
+                className="fixed top-0 left-0 right-0 z-[100] will-change-transform"
                 style={{
-                    background: isScrolled
-                        ? 'rgba(45, 45, 45, 0.95)'
+                    transform: isHidden ? 'translate3d(0, -100%, 0)' : 'translate3d(0, 0, 0)',
+                    transition: 'transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease',
+                    backgroundColor: isScrolled
+                        ? 'rgba(0, 0, 0, 0.95)'
                         : 'transparent',
                     backdropFilter: isScrolled ? 'blur(20px)' : 'none',
                     WebkitBackdropFilter: isScrolled ? 'blur(20px)' : 'none',
-                    borderBottom: isScrolled ? '1px solid rgba(255, 255, 255, 0.1)' : 'none',
+                    borderBottom: isScrolled ? '1px solid rgba(255, 255, 255, 0.1)' : '1px solid transparent',
                     boxShadow: isScrolled ? '0 4px 30px rgba(0, 0, 0, 0.3)' : 'none',
                 }}
             >
@@ -125,7 +148,7 @@ export default function Header({
                         </button>
                     </nav>
                 </div>
-            </motion.header>
+            </header>
 
             {/* Mobile Menu Overlay */}
             <AnimatePresence>

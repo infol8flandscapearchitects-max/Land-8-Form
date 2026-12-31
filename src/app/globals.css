@@ -10,17 +10,17 @@
 /* ======================================== */
 :root {
   /* Public Site Theme */
-  --background: #2d2d2d;
-  --background-secondary: #3a3a3a;
+  --background: #000000;
+  --background-secondary: #000000;
   --primary-accent: #e07b39;
   --primary-accent-hover: #ff8c42;
   --text-primary: #ffffff;
   --text-secondary: #cccccc;
   --company-name-color: #cc5500;
-  --glass-bg: rgba(45, 45, 45, 0.8);
-  --glass-border: rgba(255, 255, 255, 0.1);
+  --glass-bg: rgba(0, 0, 0, 0.85);
+  --glass-border: rgba(255, 255, 255, 0.12);
   --gradient-start: rgba(224, 123, 57, 0.2);
-  --gradient-end: rgba(45, 45, 45, 0.9);
+  --gradient-end: rgba(0, 0, 0, 0.95);
 
   /* Admin Panel Theme */
   --admin-bg: #0f172a;
@@ -219,7 +219,7 @@ body::-webkit-scrollbar {
 
 /* Premium Card Styling */
 .premium-card {
-  background: linear-gradient(145deg, rgba(58, 58, 58, 0.9), rgba(45, 45, 45, 0.9));
+  background: #000000;
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 16px;
   overflow: hidden;
@@ -354,7 +354,7 @@ body::-webkit-scrollbar {
 
 /* Glass Morphism - Enhanced Premium */
 .glass {
-  background: linear-gradient(135deg, rgba(58, 58, 58, 0.9), rgba(45, 45, 45, 0.85));
+  background: rgba(0, 0, 0, 0.9);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   border: 1px solid rgba(255, 255, 255, 0.15);
@@ -399,7 +399,7 @@ body::-webkit-scrollbar {
 
 /* Premium Glossy Card */
 .glossy-card {
-  background: linear-gradient(135deg, rgba(58, 58, 58, 0.95) 0%, rgba(45, 45, 45, 0.9) 50%, rgba(35, 35, 35, 0.95) 100%);
+  background: #000000;
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   border: 1px solid rgba(255, 255, 255, 0.12);
@@ -573,7 +573,7 @@ body::-webkit-scrollbar {
 
 /* Public Card - Enhanced */
 .card {
-  background: linear-gradient(135deg, rgba(58, 58, 58, 0.95), rgba(45, 45, 45, 0.9));
+  background: #000000;
   border-radius: 20px;
   overflow: hidden;
   transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
@@ -717,7 +717,7 @@ body::-webkit-scrollbar {
   font-family: "Arial Rounded MT Bold", "Nunito", sans-serif;
   width: 100%;
   padding: 1rem 1.25rem;
-  background: linear-gradient(135deg, rgba(45, 45, 45, 0.9), rgba(58, 58, 58, 0.85));
+  background: #000000;
   border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 14px;
   color: var(--text-primary);
@@ -732,7 +732,7 @@ body::-webkit-scrollbar {
 .public-layout textarea:hover,
 .public-layout select:hover {
   border-color: rgba(224, 123, 57, 0.3);
-  background: linear-gradient(135deg, rgba(52, 52, 52, 0.9), rgba(62, 62, 62, 0.85));
+  background: #000000;
 }
 
 .public-layout input:focus,
@@ -740,7 +740,7 @@ body::-webkit-scrollbar {
 .public-layout select:focus {
   outline: none;
   border-color: var(--primary-accent);
-  background: linear-gradient(135deg, rgba(52, 52, 52, 0.95), rgba(62, 62, 62, 0.9));
+  background: #000000;
   box-shadow:
     0 0 0 4px rgba(224, 123, 57, 0.15),
     0 4px 12px rgba(224, 123, 57, 0.2),

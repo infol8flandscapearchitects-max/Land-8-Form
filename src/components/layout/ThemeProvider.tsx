@@ -49,11 +49,9 @@ export default function ThemeProvider({
     useEffect(() => {
         const root = document.documentElement;
 
-        // Apply background color
-        if (backgroundColor) {
-            root.style.setProperty('--background', backgroundColor);
-            root.style.setProperty('--background-secondary', calculateSecondaryBg(backgroundColor));
-        }
+        // Force pure black background across the public website
+        root.style.setProperty('--background', '#000000');
+        root.style.setProperty('--background-secondary', '#000000');
 
         // Apply primary accent color
         if (primaryAccentColor) {

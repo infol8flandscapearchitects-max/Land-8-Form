@@ -12,7 +12,7 @@ export default function Collaborations({ collaborations }: CollaborationsProps) 
     if (collaborations.length === 0) return null;
 
     return (
-        <section className="section collaboration-section relative overflow-hidden bg-gradient-to-br from-[#3a3a3a] via-[#2d2d2d] to-[#252525]">
+        <section className="section collaboration-section relative overflow-hidden bg-[#000000]">
             {/* Decorative gradient overlay */}
             <div className="absolute inset-0 bg-gradient-to-r from-[var(--primary-accent)]/5 via-transparent to-[var(--primary-accent)]/5 pointer-events-none" />
 
@@ -43,7 +43,7 @@ export default function Collaborations({ collaborations }: CollaborationsProps) 
                     viewport={{ once: true }}
                     transition={{ duration: 0.8, delay: 0.2 }}
                     className="relative rounded-2xl p-6 overflow-hidden
-                        bg-gradient-to-br from-[rgba(58,58,58,0.6)] via-[rgba(45,45,45,0.5)] to-[rgba(35,35,35,0.6)]
+                        bg-[#000000]
                         backdrop-blur-xl border border-[rgba(255,255,255,0.08)]
                         shadow-[0_8px_32px_0_rgba(0,0,0,0.3),inset_0_1px_0_0_rgba(255,255,255,0.06)]"
                 >
@@ -58,8 +58,8 @@ export default function Collaborations({ collaborations }: CollaborationsProps) 
                     {/* Auto-Scrolling Logo Marquee */}
                     <div className="relative overflow-hidden">
                         {/* Gradient overlays for fade effect */}
-                        <div className="absolute left-0 top-0 bottom-0 w-16 bg-gradient-to-r from-[rgba(45,45,45,0.95)] to-transparent z-10 pointer-events-none" />
-                        <div className="absolute right-0 top-0 bottom-0 w-16 bg-gradient-to-l from-[rgba(45,45,45,0.95)] to-transparent z-10 pointer-events-none" />
+                        <div className="absolute left-0 top-0 bottom-0 w-16 bg-gradient-to-r from-[#000000] to-transparent z-10 pointer-events-none" />
+                        <div className="absolute right-0 top-0 bottom-0 w-16 bg-gradient-to-l from-[#000000] to-transparent z-10 pointer-events-none" />
 
                         {/* Scrolling container - continuous seamless loop */}
                         <div className="flex w-max animate-scroll-continuous py-4">

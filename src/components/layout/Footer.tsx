@@ -62,7 +62,7 @@ export default function Footer({
     ];
 
     return (
-        <footer className="relative bg-gradient-to-b from-[var(--background-secondary)] to-[#1a1a1a] border-t border-[var(--glass-border)] overflow-hidden">
+        <footer className="relative bg-[#000000] border-t border-[var(--glass-border)] overflow-hidden">
             {/* Background Decorative Elements */}
             <div className="absolute inset-0 pointer-events-none">
                 <div className="absolute top-0 left-1/4 w-96 h-96 bg-[var(--primary-accent)]/5 rounded-full blur-3xl" />
