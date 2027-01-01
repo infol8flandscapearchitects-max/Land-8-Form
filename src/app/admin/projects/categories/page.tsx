@@ -30,15 +30,68 @@ export default function WorkAdminPage() {
         return name.toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '');
     };
 
+    // Compress large images on the client so Server Action uploads never stall or hit payload limits
+    const fileToDataUrl = (file: File): Promise<{ dataUrl: string; contentType: string; fileName: string }> => {
+        return new Promise((resolve, reject) => {
+            const reader = new FileReader();
+            reader.onerror = () => reject(new Error('Failed to read image file'));
+            reader.onload = () => {
+                const rawDataUrl = reader.result as string;
+                // Keep small files (< 1.5MB) untouched
+                if (file.size <= 1.5 * 1024 * 1024) {
+                    resolve({ dataUrl: rawDataUrl, contentType: file.type || 'image/jpeg', fileName: file.name });
+                    return;
+                }
+
+                const img = new Image();
+                img.onerror = () => resolve({ dataUrl: rawDataUrl, contentType: file.type || 'image/jpeg', fileName: file.name });
+                img.onload = () => {
+                    const maxDim = 1800;
+                    let { width, height } = img;
+                    if (width > maxDim || height > maxDim) {
+                        const ratio = Math.min(maxDim / width, maxDim / height);
+                        width = Math.round(width * ratio);
+                        height = Math.round(height * ratio);
+                    }
+                    const canvas = document.createElement('canvas');
+                    canvas.width = width;
+                    canvas.height = height;
+                    const ctx = canvas.getContext('2d');
+                    if (!ctx) {
+                        resolve({ dataUrl: rawDataUrl, contentType: file.type || 'image/jpeg', fileName: file.name });
+                        return;
+                    }
+                    ctx.drawImage(img, 0, 0, width, height);
+                    const compressed = canvas.toDataURL('image/jpeg', 0.82);
+                    const baseName = file.name.replace(/\.[^.]+$/, '');
+                    resolve({ dataUrl: compressed, contentType: 'image/jpeg', fileName: `${baseName}.jpg` });
+                };
+                img.src = rawDataUrl;
+            };
+            reader.readAsDataURL(file);
+        });
+    };
+
     const handleImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
         const file = e.target.files?.[0];
+        // Reset input so selecting the same file again still triggers onChange
+        e.target.value = '';
         if (!file) return;
 
+        if (!file.type.startsWith('image/')) {
+            toast.error('Please select a valid image file');
+            return;
+        }
+
+        if (file.size > 15 * 1024 * 1024) {
+            toast.error('Image is too large (max 15MB)');
+            return;
+        }
+
         setUploading(true);
-        const reader = new FileReader();
-        reader.onloadend = async () => {
-            const base64 = reader.result as string;
-            const result = await uploadImage(base64, file.name, 'project-images', file.type);
+        try {
+            const { dataUrl, contentType, fileName } = await fileToDataUrl(file);
+            const result = await uploadImage(dataUrl, fileName, 'project-images', contentType);
 
             if (result.success && result.url) {
                 setFormData(prev => ({ ...prev, image_url: result.url! }));
@@ -46,9 +99,12 @@ export default function WorkAdminPage() {
             } else {
                 toast.error(result.error || 'Failed to upload image');
             }
+        } catch (err) {
+            console.error('Work image upload error:', err);
+            toast.error(err instanceof Error ? err.message : 'Upload failed. Please try a smaller image.');
+        } finally {
             setUploading(false);
-        };
-        reader.readAsDataURL(file);
+        }
     };
 
     const handleAdd = async () => {
