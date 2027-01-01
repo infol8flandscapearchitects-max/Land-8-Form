@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react';
 import { getProjectCategories, addProjectCategory, updateProjectCategory, deleteProjectCategory } from '@/lib/actions/projects';
 import { uploadImage } from '@/lib/actions/storage';
+import { createClient } from '@/lib/supabase/client';
 import { ProjectCategory } from '@/lib/types/database';
 import { Plus, Trash2, Edit2, GripVertical, Save, X, Upload, Image as ImageIcon } from 'lucide-react';
 import toast, { Toaster } from 'react-hot-toast';
@@ -30,23 +31,20 @@ export default function WorkAdminPage() {
         return name.toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '');
     };
 
-    // Compress large images on the client so Server Action uploads never stall or hit payload limits
-    const fileToDataUrl = (file: File): Promise<{ dataUrl: string; contentType: string; fileName: string }> => {
+    // Compress large images on the client so uploads are fast and stay under payload limits
+    const compressImageToBlob = (
+        file: File,
+        maxDim = 1600,
+        quality = 0.8
+    ): Promise<{ blob: Blob; contentType: string; fileName: string }> => {
         return new Promise((resolve, reject) => {
             const reader = new FileReader();
             reader.onerror = () => reject(new Error('Failed to read image file'));
             reader.onload = () => {
                 const rawDataUrl = reader.result as string;
-                // Keep small files (< 1.5MB) untouched
-                if (file.size <= 1.5 * 1024 * 1024) {
-                    resolve({ dataUrl: rawDataUrl, contentType: file.type || 'image/jpeg', fileName: file.name });
-                    return;
-                }
-
                 const img = new Image();
-                img.onerror = () => resolve({ dataUrl: rawDataUrl, contentType: file.type || 'image/jpeg', fileName: file.name });
+                img.onerror = () => resolve({ blob: file, contentType: file.type || 'image/jpeg', fileName: file.name });
                 img.onload = () => {
-                    const maxDim = 1800;
                     let { width, height } = img;
                     if (width > maxDim || height > maxDim) {
                         const ratio = Math.min(maxDim / width, maxDim / height);
@@ -58,17 +56,35 @@ export default function WorkAdminPage() {
                     canvas.height = height;
                     const ctx = canvas.getContext('2d');
                     if (!ctx) {
-                        resolve({ dataUrl: rawDataUrl, contentType: file.type || 'image/jpeg', fileName: file.name });
+                        resolve({ blob: file, contentType: file.type || 'image/jpeg', fileName: file.name });
                         return;
                     }
                     ctx.drawImage(img, 0, 0, width, height);
-                    const compressed = canvas.toDataURL('image/jpeg', 0.82);
-                    const baseName = file.name.replace(/\.[^.]+$/, '');
-                    resolve({ dataUrl: compressed, contentType: 'image/jpeg', fileName: `${baseName}.jpg` });
+                    canvas.toBlob(
+                        (blob) => {
+                            if (!blob) {
+                                resolve({ blob: file, contentType: file.type || 'image/jpeg', fileName: file.name });
+                                return;
+                            }
+                            const baseName = file.name.replace(/\.[^.]+$/, '');
+                            resolve({ blob, contentType: 'image/jpeg', fileName: `${baseName}.jpg` });
+                        },
+                        'image/jpeg',
+                        quality
+                    );
                 };
                 img.src = rawDataUrl;
             };
             reader.readAsDataURL(file);
+        });
+    };
+
+    const blobToDataUrl = (blob: Blob): Promise<string> => {
+        return new Promise((resolve, reject) => {
+            const reader = new FileReader();
+            reader.onerror = () => reject(new Error('Failed to encode image'));
+            reader.onload = () => resolve(reader.result as string);
+            reader.readAsDataURL(blob);
         });
     };
 
@@ -90,14 +106,42 @@ export default function WorkAdminPage() {
 
         setUploading(true);
         try {
-            const { dataUrl, contentType, fileName } = await fileToDataUrl(file);
-            const result = await uploadImage(dataUrl, fileName, 'project-images', contentType);
+            // Resize/compress to keep uploads fast and crisp
+            const processed = file.size > 800 * 1024
+                ? await compressImageToBlob(file, 1600, 0.8)
+                : { blob: file as Blob, contentType: file.type || 'image/jpeg', fileName: file.name };
+
+            const cleanName = processed.fileName.replace(/[^a-zA-Z0-9.-]/g, '_');
+            const uniqueFileName = `${Date.now()}-${cleanName}`;
+
+            // 1. Upload directly from browser to Supabase Storage (bypasses Next.js / Vercel / Cloudflare 413 limits)
+            const supabase = createClient();
+            const { data: uploadData, error: uploadError } = await supabase.storage
+                .from('project-images')
+                .upload(uniqueFileName, processed.blob, {
+                    contentType: processed.contentType,
+                    upsert: false,
+                });
+
+            if (!uploadError && uploadData?.path) {
+                const { data: { publicUrl } } = supabase.storage
+                    .from('project-images')
+                    .getPublicUrl(uploadData.path);
+                setFormData(prev => ({ ...prev, image_url: publicUrl }));
+                toast.success('Image uploaded!');
+                return;
+            }
+
+            // 2. Fallback: heavily compressed upload via Server Action (uses service_role)
+            const fallbackCompressed = await compressImageToBlob(file, 1280, 0.72);
+            const dataUrl = await blobToDataUrl(fallbackCompressed.blob);
+            const result = await uploadImage(dataUrl, fallbackCompressed.fileName, 'project-images', fallbackCompressed.contentType);
 
             if (result.success && result.url) {
                 setFormData(prev => ({ ...prev, image_url: result.url! }));
                 toast.success('Image uploaded!');
             } else {
-                toast.error(result.error || 'Failed to upload image');
+                toast.error(result.error || uploadError?.message || 'Failed to upload image');
             }
         } catch (err) {
             console.error('Work image upload error:', err);
