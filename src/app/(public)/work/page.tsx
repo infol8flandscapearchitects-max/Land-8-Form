@@ -25,7 +25,7 @@ export default async function WorkPage() {
             id: category.id,
             title: category.name,
             imageUrl: category.image_url || fallbackProject?.image_url || null,
-            href: `/projects?category=${encodeURIComponent(category.id)}`,
+            href: `/work/${encodeURIComponent(category.slug || category.id)}`,
         };
     });
 
