@@ -141,12 +141,31 @@
   grid-column: span 12 / span 12;
 }
 
-.spanWide {
-  grid-column: span 7 / span 7;
+/* Reference: col-md-8.even -> margin: 0px 0px 128px, padding: 0px 128px 0px 0px */
+.spanWideLeft {
+  grid-column: span 8 / span 8;
+  margin: 0 0 128px;
+  padding: 0 128px 0 0;
 }
 
-.spanNarrow {
-  grid-column: span 5 / span 5;
+/* Reference: col-md-4.odd -> margin: 256px 0px 128px, padding: 0px 0px 0px 32px */
+.spanNarrowRight {
+  grid-column: span 4 / span 4;
+  margin: 256px 0 128px;
+  padding: 0 0 0 32px;
+}
+
+/* Mirrored pair for visual balance on alternating rows */
+.spanNarrowLeft {
+  grid-column: span 4 / span 4;
+  margin: 256px 0 128px;
+  padding: 0 32px 0 0;
+}
+
+.spanWideRight {
+  grid-column: span 8 / span 8;
+  margin: 0 0 128px;
+  padding: 0 0 0 128px;
 }
 
 .projectLink {
@@ -225,6 +244,26 @@
   .projectItem {
     margin-bottom: 84px;
   }
+
+  .spanWideLeft {
+    padding: 0 48px 0 0;
+    margin: 0 0 84px;
+  }
+
+  .spanNarrowRight {
+    padding: 0 0 0 20px;
+    margin: 120px 0 84px;
+  }
+
+  .spanNarrowLeft {
+    padding: 0 20px 0 0;
+    margin: 120px 0 84px;
+  }
+
+  .spanWideRight {
+    padding: 0 0 0 48px;
+    margin: 0 0 84px;
+  }
 }
 
 @media (max-width: 760px) {
@@ -260,14 +299,20 @@
     padding: 10px 10px 0;
   }
 
-  .projectItem {
+  .projectItem,
+  .spanWideLeft,
+  .spanNarrowRight,
+  .spanNarrowLeft,
+  .spanWideRight {
     padding: 0 10px;
-    margin-bottom: 56px;
+    margin: 0 0 56px;
   }
 
   .spanFull,
-  .spanWide,
-  .spanNarrow {
+  .spanWideLeft,
+  .spanNarrowRight,
+  .spanNarrowLeft,
+  .spanWideRight {
     grid-column: span 12 / span 12;
   }
 

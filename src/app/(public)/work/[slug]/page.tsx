@@ -51,10 +51,12 @@ export default async function WorkCategoryPage({
 
     const { projects } = await getProjects(category.id);
 
-    // Repeating editorial rhythm:
+    // Repeating editorial rhythm matching reference DevTools measurements:
     // index % 3 === 0 -> full width (12 cols, 800px height)
-    // index % 6 === 1,2 -> 7 cols / 5 cols (640px height)
-    // index % 6 === 4,5 -> 5 cols / 7 cols (640px height)
+    // index % 6 === 1 -> 8 cols left (margin-bottom 128px, padding-right 128px, 640px height)
+    // index % 6 === 2 -> 4 cols right (margin-top 256px, margin-bottom 128px, padding-left 32px, 640px height)
+    // index % 6 === 4 -> 4 cols left (mirrored offset)
+    // index % 6 === 5 -> 8 cols right (mirrored)
     const getLayoutClasses = (index: number) => {
         const mod3 = index % 3;
         if (mod3 === 0) {
@@ -66,13 +68,31 @@ export default async function WorkCategoryPage({
         }
 
         const mod6 = index % 6;
-        const isWide = mod6 === 1 || mod6 === 5;
+        if (mod6 === 1) {
+            return {
+                spanClass: styles.spanWideLeft,
+                frameClass: styles.imagePair,
+                sizes: '(max-width: 760px) 100vw, 66vw',
+            };
+        }
+        if (mod6 === 2) {
+            return {
+                spanClass: styles.spanNarrowRight,
+                frameClass: styles.imagePair,
+                sizes: '(max-width: 760px) 100vw, 33vw',
+            };
+        }
+        if (mod6 === 4) {
+            return {
+                spanClass: styles.spanNarrowLeft,
+                frameClass: styles.imagePair,
+                sizes: '(max-width: 760px) 100vw, 33vw',
+            };
+        }
         return {
-            spanClass: isWide ? styles.spanWide : styles.spanNarrow,
+            spanClass: styles.spanWideRight,
             frameClass: styles.imagePair,
-            sizes: isWide
-                ? '(max-width: 760px) 100vw, 58vw'
-                : '(max-width: 760px) 100vw, 42vw',
+            sizes: '(max-width: 760px) 100vw, 66vw',
         };
     };
 
