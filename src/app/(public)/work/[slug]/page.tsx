@@ -3,6 +3,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { getProjectCategories, getProjects } from '@/lib/queries';
+import ProjectPreviewImage from '@/components/work/ProjectPreviewImage';
 import styles from '@/components/work/WorkCategoryDetail.module.css';
 
 export const dynamic = 'force-dynamic';
@@ -91,55 +92,74 @@ export default async function WorkCategoryPage({
                                 const statusText = project.status
                                     ? project.status.toUpperCase()
                                     : null;
-                                const mod6 = index % 6;
+                                const galleryImages = Array.isArray(project.gallery_images)
+                                    ? project.gallery_images.filter(Boolean)
+                                    : [];
+                                const smallCardImages =
+                                    galleryImages.length > 0
+                                        ? galleryImages
+                                        : [project.image_url];
+                                const mod3 = index % 3;
 
-                                // Repeating 6-item editorial grid matching the reference:
-                                // 0: Full-width (12 cols, 800px)
-                                // 1: Small left (4 cols, offset down 256px)
-                                // 2: Wide right (8 cols, top aligned)
-                                // 3: Full-width (12 cols, 800px)
-                                // 4: Wide left (8 cols, top aligned)
-                                // 5: Small right (4 cols, offset down 256px)
-                                let itemClass = styles.spanFull;
-                                let frameClass = styles.imageFull;
-                                let sizes = '100vw';
-
-                                if (mod6 === 0 || mod6 === 3) {
-                                    itemClass = `${styles.projectItem} ${styles.spanFull}`;
-                                    frameClass = styles.imageFull;
-                                    sizes = '100vw';
-                                } else if (mod6 === 1) {
-                                    itemClass = styles.spanNarrowLeft;
-                                    frameClass = styles.imagePair;
-                                    sizes = '(max-width: 760px) 100vw, 33vw';
-                                } else if (mod6 === 2) {
-                                    itemClass = styles.spanWideRight;
-                                    frameClass = styles.imagePair;
-                                    sizes = '(max-width: 760px) 100vw, 66vw';
-                                } else if (mod6 === 4) {
-                                    itemClass = styles.spanWideLeft;
-                                    frameClass = styles.imagePair;
-                                    sizes = '(max-width: 760px) 100vw, 66vw';
-                                } else {
-                                    itemClass = styles.spanNarrowRight;
-                                    frameClass = styles.imagePair;
-                                    sizes = '(max-width: 760px) 100vw, 33vw';
+                                // Repeating editorial rhythm matching the reference screenshot:
+                                // mod3 === 0: Full-width card (12 cols, 800px)
+                                // mod3 === 1: Staggered pair -> Small-Left (gallery images of this project) + Wide-Right (main image + title)
+                                // mod3 === 2: Staggered pair -> Wide-Left (main image + title) + Small-Right (gallery images of this project)
+                                if (mod3 === 0) {
+                                    return (
+                                        <article
+                                            key={project.id}
+                                            className={`${styles.projectItem} ${styles.spanFull}`}
+                                        >
+                                            <Link
+                                                href={`/projects/${project.id}`}
+                                                className={styles.projectLink}
+                                            >
+                                                <div className={`${styles.imageFrame} ${styles.imageFull}`}>
+                                                    <Image
+                                                        src={project.image_url}
+                                                        alt={project.title}
+                                                        fill
+                                                        sizes="100vw"
+                                                        className={styles.image}
+                                                        priority={index === 0}
+                                                    />
+                                                </div>
+                                                <h4 className={styles.projectTitle}>
+                                                    {project.title}
+                                                </h4>
+                                                {statusText && (
+                                                    <span className={styles.projectMeta}>
+                                                        {statusText}
+                                                    </span>
+                                                )}
+                                            </Link>
+                                        </article>
+                                    );
                                 }
 
-                                return (
-                                    <article key={project.id} className={itemClass}>
+                                const isSmallLeft = mod3 === 1;
+
+                                const mainCard = (
+                                    <article
+                                        key={`${project.id}-main`}
+                                        className={
+                                            isSmallLeft
+                                                ? styles.spanWideRight
+                                                : styles.spanWideLeft
+                                        }
+                                    >
                                         <Link
                                             href={`/projects/${project.id}`}
                                             className={styles.projectLink}
                                         >
-                                            <div className={`${styles.imageFrame} ${frameClass}`}>
+                                            <div className={`${styles.imageFrame} ${styles.imagePair}`}>
                                                 <Image
                                                     src={project.image_url}
                                                     alt={project.title}
                                                     fill
-                                                    sizes={sizes}
+                                                    sizes="(max-width: 760px) 100vw, 66vw"
                                                     className={styles.image}
-                                                    priority={index === 0}
                                                 />
                                             </div>
                                             <h4 className={styles.projectTitle}>
@@ -153,6 +173,36 @@ export default async function WorkCategoryPage({
                                         </Link>
                                     </article>
                                 );
+
+                                const detailCard = (
+                                    <article
+                                        key={`${project.id}-detail`}
+                                        className={
+                                            isSmallLeft
+                                                ? styles.spanNarrowLeft
+                                                : styles.spanNarrowRight
+                                        }
+                                    >
+                                        <Link
+                                            href={`/projects/${project.id}`}
+                                            className={styles.projectLink}
+                                            aria-label={`View more images of ${project.title}`}
+                                        >
+                                            <div className={`${styles.imageFrame} ${styles.imagePair}`}>
+                                                <ProjectPreviewImage
+                                                    images={smallCardImages}
+                                                    alt={project.title}
+                                                    sizes="(max-width: 760px) 100vw, 33vw"
+                                                    className={styles.image}
+                                                />
+                                            </div>
+                                        </Link>
+                                    </article>
+                                );
+
+                                return isSmallLeft
+                                    ? [detailCard, mainCard]
+                                    : [mainCard, detailCard];
                             })}
                         </div>
                     ) : (
