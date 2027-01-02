@@ -77,23 +77,23 @@ export default function Footer({
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
                         transition={{ duration: 0.6 }}
-                        className="flex flex-col items-center lg:items-start"
+                        className="flex flex-col items-start"
                     >
                         <Link href="/" className="flex items-center gap-4 group mb-4 sm:mb-6">
-                            <div className="relative w-[220px] sm:w-[260px] lg:w-[300px] h-[110px] sm:h-[130px] lg:h-[150px] overflow-hidden rounded-xl flex items-center justify-center transition-all duration-300 group-hover:scale-105">
+                            <div className="relative w-[220px] sm:w-[260px] lg:w-[300px] h-[110px] sm:h-[130px] lg:h-[150px] overflow-hidden rounded-xl flex items-center justify-start transition-all duration-300 group-hover:scale-105">
                                 {logoUrl ? (
                                     <Image
                                         src={logoUrl}
                                         alt={companyName}
                                         fill
-                                        className="object-contain"
+                                        className="object-contain object-left"
                                     />
                                 ) : (
                                     <Building2 size={32} className="text-[var(--primary-accent)]" />
                                 )}
                             </div>
                         </Link>
-                        <p className="text-[var(--text-secondary)] text-center lg:text-left max-w-xs">
+                        <p className="text-[var(--text-secondary)] text-left max-w-xs">
                             Building dreams into reality with innovative architecture and design excellence.
                         </p>
                     </motion.div>
@@ -104,13 +104,13 @@ export default function Footer({
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
                         transition={{ duration: 0.6, delay: 0.05 }}
-                        className="flex flex-col items-center lg:items-start"
+                        className="flex flex-col items-start"
                     >
                         <h4 className="text-lg font-bold mb-6 text-[var(--text-primary)] relative">
                             Quick Links
-                            <span className="absolute -bottom-2 left-1/2 -translate-x-1/2 lg:left-0 lg:translate-x-0 w-8 h-0.5 bg-gradient-to-r from-[var(--primary-accent)] to-transparent rounded-full" />
+                            <span className="absolute -bottom-2 left-0 w-8 h-0.5 bg-gradient-to-r from-[var(--primary-accent)] to-transparent rounded-full" />
                         </h4>
-                        <nav className="flex flex-col items-center lg:items-start gap-3">
+                        <nav className="flex flex-col items-start gap-3">
                             {quickLinks.map((link) => (
                                 <Link
                                     key={link.href}
@@ -129,11 +129,11 @@ export default function Footer({
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
                         transition={{ duration: 0.6, delay: 0.1 }}
-                        className="flex flex-col items-center lg:items-start"
+                        className="flex flex-col items-start"
                     >
                         <h4 className="text-lg font-bold mb-6 text-[var(--text-primary)] relative">
                             Contact Us
-                            <span className="absolute -bottom-2 left-1/2 -translate-x-1/2 lg:left-0 lg:translate-x-0 w-8 h-0.5 bg-gradient-to-r from-[var(--primary-accent)] to-transparent rounded-full" />
+                            <span className="absolute -bottom-2 left-0 w-8 h-0.5 bg-gradient-to-r from-[var(--primary-accent)] to-transparent rounded-full" />
                         </h4>
                         <div className="space-y-4 w-full max-w-xs sm:max-w-none">
                             {contactInfo.phone && (
@@ -191,13 +191,13 @@ export default function Footer({
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
                         transition={{ duration: 0.6, delay: 0.2 }}
-                        className="flex flex-col items-center lg:items-end"
+                        className="flex flex-col items-start lg:items-end"
                     >
                         <h4 className="text-lg font-bold mb-6 text-[var(--text-primary)] relative">
                             Follow Us
-                            <span className="absolute -bottom-2 left-1/2 -translate-x-1/2 lg:left-auto lg:right-0 lg:translate-x-0 w-8 h-0.5 bg-gradient-to-r from-[var(--primary-accent)] to-transparent rounded-full" />
+                            <span className="absolute -bottom-2 left-0 lg:left-auto lg:right-0 w-8 h-0.5 bg-gradient-to-r from-[var(--primary-accent)] to-transparent rounded-full" />
                         </h4>
-                        <div className="flex items-center justify-center lg:justify-end flex-wrap gap-3 sm:gap-4">
+                        <div className="flex items-center justify-start lg:justify-end flex-wrap gap-3 sm:gap-4">
                             {socialLinks.map((link) => (
                                 <motion.a
                                     key={link.label}

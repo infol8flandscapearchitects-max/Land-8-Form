@@ -134,7 +134,7 @@ export default function HeroSlideshow({ slides }: HeroSlideshowProps) {
                             setIsAutoPlaying(false);
                             setTimeout(() => setIsAutoPlaying(true), 10000);
                         }}
-                        className="absolute left-[10px] sm:left-10 top-1/2 -translate-y-1/2 w-[41px] h-[32px] flex items-center justify-center text-[#FFFFFF] hover:opacity-75 transition-opacity duration-300 z-20 drop-shadow-[0_1px_4px_rgba(0,0,0,0.6)]"
+                        className="hidden md:flex absolute left-[10px] sm:left-10 top-1/2 -translate-y-1/2 w-[41px] h-[32px] items-center justify-center text-[#FFFFFF] hover:opacity-75 transition-opacity duration-300 z-20 drop-shadow-[0_1px_4px_rgba(0,0,0,0.6)]"
                         aria-label="Previous slide"
                     >
                         <svg
@@ -159,7 +159,7 @@ export default function HeroSlideshow({ slides }: HeroSlideshowProps) {
                             setIsAutoPlaying(false);
                             setTimeout(() => setIsAutoPlaying(true), 10000);
                         }}
-                        className="absolute right-[10px] sm:right-10 top-1/2 -translate-y-1/2 w-[41px] h-[32px] flex items-center justify-center text-[#FFFFFF] hover:opacity-75 transition-opacity duration-300 z-20 drop-shadow-[0_1px_4px_rgba(0,0,0,0.6)]"
+                        className="hidden md:flex absolute right-[10px] sm:right-10 top-1/2 -translate-y-1/2 w-[41px] h-[32px] items-center justify-center text-[#FFFFFF] hover:opacity-75 transition-opacity duration-300 z-20 drop-shadow-[0_1px_4px_rgba(0,0,0,0.6)]"
                         aria-label="Next slide"
                     >
                         <svg
