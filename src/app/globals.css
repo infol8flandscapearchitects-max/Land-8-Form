@@ -299,7 +299,7 @@ body::-webkit-scrollbar {
 
 /* Public site layout */
 .public-layout {
-  font-family: var(--font-primary, "Arial Rounded MT Bold"), "Nunito", sans-serif;
+  font-family: "Arial Rounded MT Bold";
   background-color: var(--background);
   color: var(--text-primary);
   line-height: 1.6;
@@ -312,7 +312,7 @@ body::-webkit-scrollbar {
 .public-layout h4,
 .public-layout h5,
 .public-layout h6 {
-  font-family: var(--font-primary, "Arial Rounded MT Bold"), "Nunito", sans-serif;
+  font-family: "Arial Rounded MT Bold";
   font-weight: 700;
   line-height: 1.2;
 }
@@ -714,7 +714,7 @@ body::-webkit-scrollbar {
 .public-layout input,
 .public-layout textarea,
 .public-layout select {
-  font-family: "Arial Rounded MT Bold", "Nunito", sans-serif;
+  font-family: "Arial Rounded MT Bold";
   width: 100%;
   padding: 1rem 1.25rem;
   background: #000000;

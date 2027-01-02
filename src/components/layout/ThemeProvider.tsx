@@ -68,10 +68,8 @@ export default function ThemeProvider({
             root.style.setProperty('--text-secondary', secondaryTextColor);
         }
 
-        // Apply font family
-        if (fontFamily) {
-            root.style.setProperty('--font-primary', `"${fontFamily}", "Nunito", sans-serif`);
-        }
+        // Force Arial Rounded MT Bold across the public website
+        root.style.setProperty('--font-primary', '"Arial Rounded MT Bold"');
 
         // Cleanup on unmount
         return () => {

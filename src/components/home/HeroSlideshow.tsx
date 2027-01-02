@@ -3,7 +3,6 @@
 import { useState, useEffect, useCallback } from 'react';
 import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { HeroSlide } from '@/lib/types/database';
 
 interface HeroSlideshowProps {
@@ -108,81 +107,97 @@ export default function HeroSlideshow({ slides }: HeroSlideshowProps) {
                             transition={{ duration: 0.6, delay: 0.2 }}
                         >
                             {displaySlides[currentIndex].title && (
-                                <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold mb-6 text-white leading-tight drop-shadow-[0_2px_12px_rgba(0,0,0,0.65)]">
+                                <h1 className="text-[36px] sm:text-[48px] lg:text-[60px] leading-[1.25] font-normal uppercase tracking-[0.06em] text-[#FFFFFF] mb-[24px] drop-shadow-[0_2px_12px_rgba(0,0,0,0.55)]">
                                     {displaySlides[currentIndex].title}
                                 </h1>
                             )}
                             {displaySlides[currentIndex].subtitle && (
-                                <p className="text-lg md:text-xl lg:text-2xl text-white/95 max-w-3xl mx-auto drop-shadow-[0_2px_8px_rgba(0,0,0,0.65)]">
+                                <h2
+                                    className="font-normal text-white/95 max-w-3xl mx-auto drop-shadow-[0_2px_8px_rgba(0,0,0,0.65)]"
+                                    style={{ fontSize: '24px', lineHeight: '32px' }}
+                                >
                                     {displaySlides[currentIndex].subtitle}
-                                </p>
+                                </h2>
                             )}
                         </motion.div>
                     </AnimatePresence>
                 </div>
             </div>
 
-            {/* Navigation Arrows */}
+            {/* Navigation Arrows (41x16 thin horizontal SVG arrows) */}
             {displaySlides.length > 1 && (
                 <>
                     <button
+                        type="button"
                         onClick={() => {
                             prevSlide();
                             setIsAutoPlaying(false);
                             setTimeout(() => setIsAutoPlaying(true), 10000);
                         }}
-                        className="absolute left-[10px] sm:left-10 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-black/30 backdrop-blur-md border border-white/20 flex items-center justify-center text-white hover:text-[var(--primary-accent)] hover:border-[var(--primary-accent)] hover:bg-black/50 transition-all duration-300 z-20"
+                        className="absolute left-[10px] sm:left-10 top-1/2 -translate-y-1/2 w-[41px] h-[32px] flex items-center justify-center text-[#FFFFFF] hover:opacity-75 transition-opacity duration-300 z-20 drop-shadow-[0_1px_4px_rgba(0,0,0,0.6)]"
                         aria-label="Previous slide"
                     >
-                        <ChevronLeft size={24} />
+                        <svg
+                            width="41"
+                            height="16"
+                            viewBox="0 0 41 16"
+                            fill="none"
+                            xmlns="http://www.w3.org/2000/svg"
+                            aria-hidden="true"
+                        >
+                            <path
+                                d="M40 8H1.5M1.5 8L8.5 1M1.5 8L8.5 15"
+                                stroke="currentColor"
+                                strokeWidth="1.25"
+                            />
+                        </svg>
                     </button>
                     <button
+                        type="button"
                         onClick={() => {
                             nextSlide();
                             setIsAutoPlaying(false);
                             setTimeout(() => setIsAutoPlaying(true), 10000);
                         }}
-                        className="absolute right-[10px] sm:right-10 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-black/30 backdrop-blur-md border border-white/20 flex items-center justify-center text-white hover:text-[var(--primary-accent)] hover:border-[var(--primary-accent)] hover:bg-black/50 transition-all duration-300 z-20"
+                        className="absolute right-[10px] sm:right-10 top-1/2 -translate-y-1/2 w-[41px] h-[32px] flex items-center justify-center text-[#FFFFFF] hover:opacity-75 transition-opacity duration-300 z-20 drop-shadow-[0_1px_4px_rgba(0,0,0,0.6)]"
                         aria-label="Next slide"
                     >
-                        <ChevronRight size={24} />
+                        <svg
+                            width="41"
+                            height="16"
+                            viewBox="0 0 41 16"
+                            fill="none"
+                            xmlns="http://www.w3.org/2000/svg"
+                            aria-hidden="true"
+                        >
+                            <path
+                                d="M1 8H39.5M39.5 8L32.5 1M39.5 8L32.5 15"
+                                stroke="currentColor"
+                                strokeWidth="1.25"
+                            />
+                        </svg>
                     </button>
                 </>
             )}
 
-            {/* Dots Navigation */}
+            {/* Bullets Navigation (8x8 white circles, 0px 6px margin) */}
             {displaySlides.length > 1 && (
-                <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex items-center gap-3 z-10">
+                <div className="absolute bottom-6 left-0 right-0 h-[24px] flex items-center justify-center z-20">
                     {displaySlides.map((_, index) => (
                         <button
                             key={index}
+                            type="button"
                             onClick={() => goToSlide(index)}
-                            className={`carousel-dot ${index === currentIndex ? 'active' : ''}`}
+                            className={`w-[8px] h-[8px] mx-[6px] rounded-full bg-[#FFFFFF] transition-opacity duration-300 ${
+                                index === currentIndex
+                                    ? 'opacity-100'
+                                    : 'opacity-45 hover:opacity-80'
+                            }`}
                             aria-label={`Go to slide ${index + 1}`}
                         />
                     ))}
                 </div>
             )}
-
-            {/* Scroll Indicator - Centered above dots */}
-            <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 1.5 }}
-                className="absolute bottom-24 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 z-10"
-            >
-                <motion.div
-                    animate={{ y: [0, 8, 0] }}
-                    transition={{ duration: 1.5, repeat: Infinity }}
-                    className="w-6 h-10 rounded-full border-2 border-white/30 flex items-start justify-center p-2"
-                >
-                    <motion.div
-                        animate={{ y: [0, 12, 0] }}
-                        transition={{ duration: 1.5, repeat: Infinity }}
-                        className="w-1 h-2 rounded-full bg-white"
-                    />
-                </motion.div>
-            </motion.div>
         </section>
     );
 }
