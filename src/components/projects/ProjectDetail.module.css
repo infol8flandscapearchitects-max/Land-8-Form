@@ -1,0 +1,504 @@
+.page {
+  background-color: #000000;
+  color: #ffffff;
+  min-height: 100vh;
+  padding-top: 80px;
+}
+
+/* Shared editorial container: 40px desktop gutters, 10px mobile */
+.container {
+  width: 100%;
+  padding-left: 40px;
+  padding-right: 40px;
+}
+
+/* Back navigation row */
+.topBar {
+  padding-top: 32px;
+  padding-bottom: 12px;
+}
+
+.backLink {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.78);
+  padding-left: 56px;
+  text-decoration: none;
+  transition: color 250ms ease;
+}
+
+.backLink::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 42px;
+  height: 1px;
+  background-color: rgba(255, 255, 255, 0.5);
+  transform: translateY(-50%);
+  transition: width 250ms ease, background-color 250ms ease;
+}
+
+.backLink:hover {
+  color: var(--primary-accent, #e07b39);
+}
+
+.backLink:hover::before {
+  width: 34px;
+  background-color: var(--primary-accent, #e07b39);
+}
+
+/* 1. Large project heading with location/meta below */
+.headerSection {
+  padding-top: 48px;
+  padding-bottom: 40px;
+}
+
+.heading {
+  font-size: clamp(42px, 5.8vw, 88px);
+  line-height: 1.06;
+  font-weight: 600;
+  color: #ffffff;
+  margin: 0;
+  letter-spacing: -0.02em;
+}
+
+.locationRow {
+  margin-top: 18px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 24px;
+  font-size: 16px;
+  line-height: 1.4;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.68);
+}
+
+.metaSeparator {
+  color: rgba(255, 255, 255, 0.28);
+}
+
+/* 2. Large opening project photo */
+.heroSection {
+  padding-bottom: 64px;
+}
+
+.heroFrame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: 82vh;
+  overflow: hidden;
+  background-color: #0d0d0d;
+}
+
+.image {
+  object-fit: cover;
+  object-position: center;
+}
+
+/* 3. Short project overview */
+.overviewSection {
+  padding-top: 24px;
+  padding-bottom: 80px;
+}
+
+.overviewGrid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 24px;
+  align-items: start;
+}
+
+.overviewLabelCol {
+  grid-column: span 4 / span 4;
+}
+
+.sectionLabel {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.55);
+  margin: 0;
+}
+
+.overviewBodyCol {
+  grid-column: span 8 / span 8;
+}
+
+.leadOverview {
+  font-size: clamp(20px, 1.8vw, 28px);
+  line-height: 1.45;
+  font-weight: 400;
+  color: #ffffff;
+  margin: 0;
+  max-width: 820px;
+}
+
+.overviewParagraph {
+  font-size: 18px;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.8);
+  margin: 20px 0 0;
+  max-width: 780px;
+  white-space: pre-wrap;
+}
+
+/* 4. Full-width photos alternating with asymmetric image pairs */
+.gallerySection {
+  padding-bottom: 80px;
+}
+
+.galleryStack {
+  display: flex;
+  flex-direction: column;
+  gap: 56px;
+}
+
+.fullFigure {
+  margin: 0;
+  width: 100%;
+}
+
+.fullFrame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: 800px;
+  overflow: hidden;
+  background-color: #0d0d0d;
+}
+
+.pairRow {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 24px;
+  align-items: start;
+}
+
+.pairWide {
+  grid-column: span 8 / span 8;
+  margin: 0;
+}
+
+.pairNarrow {
+  grid-column: span 4 / span 4;
+  margin: 80px 0 0;
+}
+
+.pairWideFrame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background-color: #0d0d0d;
+}
+
+.pairNarrowFrame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  background-color: #0d0d0d;
+}
+
+.caption {
+  margin-top: 12px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.62);
+}
+
+/* 5. Design highlights with short subheadings and supporting photos */
+.highlightsSection {
+  padding-top: 40px;
+  padding-bottom: 80px;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.sectionHeading {
+  font-size: clamp(28px, 3vw, 44px);
+  line-height: 1.15;
+  font-weight: 600;
+  color: #ffffff;
+  margin: 12px 0 48px;
+}
+
+.highlightsList {
+  display: flex;
+  flex-direction: column;
+  gap: 64px;
+}
+
+.highlightRow {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 32px;
+  align-items: center;
+}
+
+.highlightTextCol {
+  grid-column: span 5 / span 5;
+}
+
+.highlightMediaCol {
+  grid-column: span 7 / span 7;
+}
+
+.highlightRowReverse .highlightTextCol {
+  order: 2;
+}
+
+.highlightRowReverse .highlightMediaCol {
+  order: 1;
+}
+
+.highlightTitle {
+  font-size: clamp(22px, 2vw, 30px);
+  line-height: 1.25;
+  font-weight: 600;
+  color: #ffffff;
+  margin: 0 0 14px;
+}
+
+.highlightBody {
+  font-size: 17px;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.78);
+  margin: 0;
+  white-space: pre-wrap;
+}
+
+.highlightFrame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 5 / 4;
+  overflow: hidden;
+  background-color: #0d0d0d;
+}
+
+/* 6. Project credits (Client, Collaborators, Awards, Press) */
+.creditsSection {
+  padding-top: 56px;
+  padding-bottom: 80px;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.creditsGrid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 32px;
+}
+
+.creditsHeaderCol {
+  grid-column: span 4 / span 4;
+}
+
+.creditsListCol {
+  grid-column: span 8 / span 8;
+}
+
+.creditsRows {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px 48px;
+}
+
+.creditItem {
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  padding-top: 16px;
+}
+
+.creditLabel {
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.5);
+  margin: 0 0 8px;
+}
+
+.creditValue {
+  font-size: 17px;
+  line-height: 1.5;
+  color: #ffffff;
+  margin: 0;
+  white-space: pre-wrap;
+}
+
+.inquireWrap {
+  margin-top: 40px;
+}
+
+/* 7. Related Projects as linked image cards */
+.relatedSection {
+  padding-top: 56px;
+  padding-bottom: 96px;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.relatedHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 36px;
+}
+
+.relatedHeading {
+  font-size: clamp(28px, 3vw, 44px);
+  line-height: 1.15;
+  font-weight: 600;
+  color: #ffffff;
+  margin: 0;
+}
+
+.viewAllLink {
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--primary-accent, #e07b39);
+  text-decoration: none;
+}
+
+.viewAllLink:hover {
+  text-decoration: underline;
+}
+
+.relatedGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.relatedCard {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  outline: none;
+}
+
+.relatedCard:focus-visible .relatedFrame {
+  outline: 2px solid var(--primary-accent, #e07b39);
+  outline-offset: 4px;
+}
+
+.relatedFrame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 5 / 4;
+  overflow: hidden;
+  background-color: #0d0d0d;
+}
+
+.relatedTitle {
+  font-size: clamp(20px, 1.6vw, 24px);
+  line-height: 1.25;
+  font-weight: 600;
+  color: #ffffff;
+  margin: 16px 0 6px;
+  transition: color 250ms ease;
+}
+
+.relatedCard:hover .relatedTitle {
+  color: var(--primary-accent, #e07b39);
+}
+
+.relatedMeta {
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.58);
+  margin: 0;
+}
+
+/* Tablet */
+@media (max-width: 1024px) {
+  .overviewLabelCol,
+  .overviewBodyCol,
+  .creditsHeaderCol,
+  .creditsListCol {
+    grid-column: span 12 / span 12;
+  }
+
+  .pairNarrow {
+    margin-top: 0;
+  }
+
+  .relatedGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Mobile */
+@media (max-width: 760px) {
+  .container {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+
+  .headerSection {
+    padding-top: 32px;
+    padding-bottom: 24px;
+  }
+
+  .heroSection {
+    padding-bottom: 40px;
+  }
+
+  .heroFrame {
+    aspect-ratio: 4 / 3;
+  }
+
+  .overviewSection,
+  .gallerySection,
+  .highlightsSection,
+  .creditsSection {
+    padding-bottom: 48px;
+  }
+
+  .galleryStack {
+    gap: 28px;
+  }
+
+  .pairRow {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .pairWide,
+  .pairNarrow,
+  .highlightTextCol,
+  .highlightMediaCol {
+    grid-column: span 12 / span 12;
+    margin-top: 0;
+  }
+
+  .highlightRowReverse .highlightTextCol {
+    order: 1;
+  }
+
+  .highlightRowReverse .highlightMediaCol {
+    order: 2;
+  }
+
+  .pairNarrowFrame {
+    aspect-ratio: 4 / 3;
+  }
+
+  .creditsRows {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .relatedGrid {
+    grid-template-columns: 1fr;
+  }
+}

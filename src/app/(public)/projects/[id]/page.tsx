@@ -3,8 +3,8 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { getProject, getProjects } from '@/lib/queries';
-import { ArrowLeft, Calendar, MapPin, Building2, ChevronLeft, ChevronRight } from 'lucide-react';
-import ProjectGallery from '@/components/projects/ProjectGallery';
+import { Project } from '@/lib/types/database';
+import styles from '@/components/projects/ProjectDetail.module.css';
 
 export const dynamic = 'force-dynamic';
 
@@ -12,181 +12,484 @@ interface Props {
     params: Promise<{ id: string }>;
 }
 
+// Optional extended metadata columns supported automatically when present in Supabase
+type ExtendedProject = Project & {
+    location?: string | null;
+    client?: string | null;
+    collaborators?: string | null;
+    awards?: string | null;
+    press?: string | null;
+    gallery_captions?: (string | null)[] | null;
+};
+
+type GalleryBlock =
+    | { type: 'full'; src: string; caption: string | null; index: number }
+    | {
+          type: 'pair';
+          wide: { src: string; caption: string | null; index: number };
+          narrow: { src: string; caption: string | null; index: number };
+      };
+
+interface HighlightItem {
+    subheading: string;
+    body: string;
+    imageSrc: string | null;
+}
+
+function buildGalleryBlocks(
+    images: string[],
+    captions: (string | null)[]
+): GalleryBlock[] {
+    const blocks: GalleryBlock[] = [];
+    let i = 0;
+
+    while (i < images.length) {
+        // Alternate: full-width photo -> asymmetric pair (8/4) -> full-width -> pair
+        blocks.push({
+            type: 'full',
+            src: images[i],
+            caption: captions[i] || null,
+            index: i,
+        });
+        i += 1;
+
+        if (i + 1 < images.length) {
+            blocks.push({
+                type: 'pair',
+                wide: { src: images[i], caption: captions[i] || null, index: i },
+                narrow: {
+                    src: images[i + 1],
+                    caption: captions[i + 1] || null,
+                    index: i + 1,
+                },
+            });
+            i += 2;
+        } else if (i < images.length) {
+            blocks.push({
+                type: 'full',
+                src: images[i],
+                caption: captions[i] || null,
+                index: i,
+            });
+            i += 1;
+        }
+    }
+
+    return blocks;
+}
+
+function parseHighlights(
+    paragraphs: string[],
+    supportingImages: string[]
+): HighlightItem[] {
+    return paragraphs.map((paragraph, idx) => {
+        // Use a "Heading: body" split when present, otherwise show concise ordinal subheading
+        const colonIdx = paragraph.indexOf(':');
+        let subheading = `Highlight ${String(idx + 1).padStart(2, '0')}`;
+        let body = paragraph;
+
+        if (colonIdx > 0 && colonIdx <= 60) {
+            const candidate = paragraph.slice(0, colonIdx).trim();
+            const rest = paragraph.slice(colonIdx + 1).trim();
+            if (candidate && rest) {
+                subheading = candidate;
+                body = rest;
+            }
+        }
+
+        return {
+            subheading,
+            body,
+            imageSrc: supportingImages[idx] || null,
+        };
+    });
+}
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const { id } = await params;
     const project = await getProject(id);
 
     if (!project) {
-        return { title: 'Project Not Found' };
+        return { title: 'Project Not Found | LAND 8 FORM' };
     }
 
     return {
         title: `${project.title} | LAND 8 FORM`,
-        description: project.short_description || project.description || 'View project details',
+        description:
+            project.short_description ||
+            project.description ||
+            'View project details',
     };
 }
 
 export default async function ProjectDetailPage({ params }: Props) {
     const { id } = await params;
-    const project = await getProject(id);
+    const rawProject = await getProject(id);
 
-    if (!project) {
+    if (!rawProject) {
         notFound();
     }
 
-    // Get related projects (same category)
-    const relatedResult = await getProjects(project.category_id || undefined, undefined, 4, 0);
-    const relatedProjects = relatedResult.projects.filter(p => p.id !== project.id).slice(0, 3);
+    const project = rawProject as ExtendedProject;
 
-    const galleryImages = project.gallery_images || [];
-    const allImages = [project.image_url, ...galleryImages];
+    // Fetch related projects in the same category (fallback to other projects if sparse)
+    const relatedResult = await getProjects(
+        project.category_id || undefined,
+        undefined,
+        6,
+        0
+    );
+    let relatedProjects = relatedResult.projects.filter(
+        (p) => p.id !== project.id
+    );
+    if (relatedProjects.length < 3) {
+        const allResult = await getProjects(undefined, undefined, 6, 0);
+        const existingIds = new Set([
+            project.id,
+            ...relatedProjects.map((p) => p.id),
+        ]);
+        for (const candidate of allResult.projects) {
+            if (!existingIds.has(candidate.id)) {
+                relatedProjects.push(candidate);
+                existingIds.add(candidate.id);
+            }
+            if (relatedProjects.length >= 3) break;
+        }
+    }
+    relatedProjects = relatedProjects.slice(0, 3);
 
-    const statusColors = {
-        upcoming: 'bg-blue-500/20 text-blue-400',
-        ongoing: 'bg-yellow-500/20 text-yellow-400',
-        completed: 'bg-green-500/20 text-green-400',
-    };
+    const galleryImages = Array.isArray(project.gallery_images)
+        ? project.gallery_images.filter(Boolean)
+        : [];
+    const galleryCaptions = Array.isArray(project.gallery_captions)
+        ? project.gallery_captions
+        : [];
+
+    // Split description into non-empty paragraphs for Overview + Design Highlights
+    const descriptionParagraphs = (project.description || '')
+        .split(/\n{2,}/)
+        .map((p) => p.trim())
+        .filter(Boolean);
+
+    const overviewLead =
+        project.short_description?.trim() || descriptionParagraphs[0] || '';
+    const overviewExtraParagraph =
+        project.short_description?.trim() && descriptionParagraphs.length > 0
+            ? descriptionParagraphs[0]
+            : null;
+    const highlightParagraphs =
+        descriptionParagraphs.length > 1 ? descriptionParagraphs.slice(1) : [];
+
+    // Reserve trailing gallery images for Design Highlights when available
+    const highlightImageCount =
+        highlightParagraphs.length > 0 && galleryImages.length > highlightParagraphs.length
+            ? highlightParagraphs.length
+            : 0;
+    const mainGalleryImages =
+        highlightImageCount > 0
+            ? galleryImages.slice(0, galleryImages.length - highlightImageCount)
+            : galleryImages;
+    const highlightImages =
+        highlightImageCount > 0
+            ? galleryImages.slice(galleryImages.length - highlightImageCount)
+            : [];
+
+    const galleryBlocks = buildGalleryBlocks(mainGalleryImages, galleryCaptions);
+    const highlights = parseHighlights(highlightParagraphs, highlightImages);
+
+    const backHref = project.category?.slug
+        ? `/work/${encodeURIComponent(project.category.slug)}`
+        : '/projects';
+    const backLabel = project.category?.name
+        ? `Back to ${project.category.name}`
+        : 'Back to Projects';
+
+    // Credits entries: always show Category/Status and include Client, Collaborators, Awards, Press when available
+    const creditItems: { label: string; value: string }[] = [];
+    if (project.category?.name) {
+        creditItems.push({ label: 'Category', value: project.category.name });
+    }
+    if (project.status) {
+        creditItems.push({
+            label: 'Status',
+            value: project.status.charAt(0).toUpperCase() + project.status.slice(1),
+        });
+    }
+    if (project.client) {
+        creditItems.push({ label: 'Client', value: project.client });
+    }
+    if (project.collaborators) {
+        creditItems.push({ label: 'Collaborators', value: project.collaborators });
+    }
+    if (project.awards) {
+        creditItems.push({ label: 'Awards', value: project.awards });
+    }
+    if (project.press) {
+        creditItems.push({ label: 'Press', value: project.press });
+    }
 
     return (
-        <div className="pt-20 min-h-screen pb-10">
-            {/* Back Button */}
-            <div className="container px-[10px] sm:px-10 py-10">
-                <Link
-                    href="/projects"
-                    className="inline-flex items-center gap-2 text-sm sm:text-base text-[var(--text-secondary)] hover:text-[var(--primary-accent)] transition-colors"
-                >
-                    <ArrowLeft size={18} />
-                    Back to Projects
+        <div className={styles.page}>
+            {/* Back link */}
+            <div className={`${styles.container} ${styles.topBar}`}>
+                <Link href={backHref} className={styles.backLink}>
+                    {backLabel}
                 </Link>
             </div>
 
-            {/* Hero Section */}
-            <section className="container px-[10px] sm:px-10">
-                <div className="relative aspect-[4/3] sm:aspect-[16/9] lg:aspect-[21/9] rounded-xl sm:rounded-2xl overflow-hidden mb-6 sm:mb-8">
+            {/* 1. Large project heading with location below */}
+            <header className={`${styles.container} ${styles.headerSection}`}>
+                <h1 className={styles.heading}>{project.title}</h1>
+                <div className={styles.locationRow}>
+                    {project.location && <span>{project.location}</span>}
+                    {project.location && (project.category?.name || project.status) && (
+                        <span className={styles.metaSeparator} aria-hidden="true">
+                            ·
+                        </span>
+                    )}
+                    {project.category?.name && <span>{project.category.name}</span>}
+                    {project.category?.name && project.status && (
+                        <span className={styles.metaSeparator} aria-hidden="true">
+                            ·
+                        </span>
+                    )}
+                    {project.status && <span>{project.status}</span>}
+                </div>
+            </header>
+
+            {/* 2. Large opening project photo */}
+            <section className={`${styles.container} ${styles.heroSection}`}>
+                <div className={styles.heroFrame}>
                     <Image
                         src={project.image_url}
                         alt={project.title}
                         fill
-                        className="object-cover"
+                        sizes="100vw"
+                        className={styles.image}
                         priority
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
-                    <div className="absolute bottom-0 left-0 right-0 p-5 sm:p-8 md:p-12">
-                        <h1 className="text-2xl sm:text-3xl md:text-5xl font-bold text-white mb-2 sm:mb-4 leading-tight">
-                            {project.title}
-                        </h1>
-                        {project.short_description && (
-                            <p className="text-sm sm:text-base md:text-lg text-white/85 max-w-3xl line-clamp-3 sm:line-clamp-none">
-                                {project.short_description}
-                            </p>
-                        )}
-                    </div>
                 </div>
             </section>
 
-            {/* Content Section */}
-            <section className="container px-[10px] sm:px-10">
-                <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 lg:gap-12">
-                    {/* Main Content */}
-                    <div className="lg:col-span-2">
-                        {project.description && (
-                            <div className="mb-12">
-                                <h2 className="text-2xl font-bold text-[var(--text-primary)] mb-6">
-                                    Project Description
-                                </h2>
-                                <div className="prose prose-lg max-w-none text-[var(--text-secondary)] leading-relaxed whitespace-pre-wrap">
-                                    {project.description}
-                                </div>
-                            </div>
-                        )}
-
-                        {/* Gallery with Lightbox */}
-                        {galleryImages.length > 0 && (
-                            <div>
-                                <h2 className="text-2xl font-bold text-[var(--text-primary)] mb-6">
-                                    Project Gallery
-                                </h2>
-                                <ProjectGallery
-                                    images={allImages}
-                                    projectTitle={project.title}
-                                />
-                            </div>
-                        )}
+            {/* 3. Short project overview */}
+            {(overviewLead || overviewExtraParagraph) && (
+                <section
+                    className={`${styles.container} ${styles.overviewSection}`}
+                    aria-labelledby="overview-label"
+                >
+                    <div className={styles.overviewGrid}>
+                        <div className={styles.overviewLabelCol}>
+                            <h2 id="overview-label" className={styles.sectionLabel}>
+                                Overview
+                            </h2>
+                        </div>
+                        <div className={styles.overviewBodyCol}>
+                            {overviewLead && (
+                                <p className={styles.leadOverview}>{overviewLead}</p>
+                            )}
+                            {overviewExtraParagraph && (
+                                <p className={styles.overviewParagraph}>
+                                    {overviewExtraParagraph}
+                                </p>
+                            )}
+                        </div>
                     </div>
+                </section>
+            )}
 
-                    {/* Sidebar */}
-                    <div className="lg:col-span-1">
-                        <div className="glass p-6 rounded-2xl sticky top-28">
-                            <h3 className="text-lg font-bold text-[var(--text-primary)] mb-6">
-                                Project Details
-                            </h3>
-                            <div className="space-y-4">
-                                <div className="flex items-center gap-3 text-[var(--text-secondary)]">
-                                    <Building2 size={20} className="text-[var(--primary-accent)]" />
-                                    <div>
-                                        <p className="text-sm text-[var(--text-muted)]">Category</p>
-                                        <p className="font-medium">{project.category?.name || 'Uncategorized'}</p>
-                                    </div>
+            {/* 4. Full-width photos alternating with asymmetric image pairs and optional captions */}
+            {galleryBlocks.length > 0 && (
+                <section
+                    className={`${styles.container} ${styles.gallerySection}`}
+                    aria-label={`${project.title} photo gallery`}
+                >
+                    <div className={styles.galleryStack}>
+                        {galleryBlocks.map((block, blockIdx) => {
+                            if (block.type === 'full') {
+                                return (
+                                    <figure
+                                        key={`full-${block.index}-${blockIdx}`}
+                                        className={styles.fullFigure}
+                                    >
+                                        <div className={styles.fullFrame}>
+                                            <Image
+                                                src={block.src}
+                                                alt={
+                                                    block.caption ||
+                                                    `${project.title} view ${block.index + 1}`
+                                                }
+                                                fill
+                                                sizes="100vw"
+                                                className={styles.image}
+                                            />
+                                        </div>
+                                        {block.caption && (
+                                            <figcaption className={styles.caption}>
+                                                {block.caption}
+                                            </figcaption>
+                                        )}
+                                    </figure>
+                                );
+                            }
+
+                            return (
+                                <div key={`pair-${blockIdx}`} className={styles.pairRow}>
+                                    <figure className={styles.pairWide}>
+                                        <div className={styles.pairWideFrame}>
+                                            <Image
+                                                src={block.wide.src}
+                                                alt={
+                                                    block.wide.caption ||
+                                                    `${project.title} view ${block.wide.index + 1}`
+                                                }
+                                                fill
+                                                sizes="(max-width: 760px) 100vw, 66vw"
+                                                className={styles.image}
+                                            />
+                                        </div>
+                                        {block.wide.caption && (
+                                            <figcaption className={styles.caption}>
+                                                {block.wide.caption}
+                                            </figcaption>
+                                        )}
+                                    </figure>
+
+                                    <figure className={styles.pairNarrow}>
+                                        <div className={styles.pairNarrowFrame}>
+                                            <Image
+                                                src={block.narrow.src}
+                                                alt={
+                                                    block.narrow.caption ||
+                                                    `${project.title} view ${block.narrow.index + 1}`
+                                                }
+                                                fill
+                                                sizes="(max-width: 760px) 100vw, 33vw"
+                                                className={styles.image}
+                                            />
+                                        </div>
+                                        {block.narrow.caption && (
+                                            <figcaption className={styles.caption}>
+                                                {block.narrow.caption}
+                                            </figcaption>
+                                        )}
+                                    </figure>
                                 </div>
-                                <div className="flex items-center gap-3 text-[var(--text-secondary)]">
-                                    <Calendar size={20} className="text-[var(--primary-accent)]" />
-                                    <div>
-                                        <p className="text-sm text-[var(--text-muted)]">Status</p>
-                                        <p className="font-medium capitalize">{project.status}</p>
-                                    </div>
+                            );
+                        })}
+                    </div>
+                </section>
+            )}
+
+            {/* 5. Design highlights with short subheadings and supporting photos */}
+            {highlights.length > 0 && (
+                <section
+                    className={`${styles.container} ${styles.highlightsSection}`}
+                    aria-labelledby="highlights-heading"
+                >
+                    <p className={styles.sectionLabel}>Design Approach</p>
+                    <h2 id="highlights-heading" className={styles.sectionHeading}>
+                        Design Highlights
+                    </h2>
+                    <div className={styles.highlightsList}>
+                        {highlights.map((item, idx) => (
+                            <div
+                                key={idx}
+                                className={`${styles.highlightRow} ${
+                                    idx % 2 === 1 ? styles.highlightRowReverse : ''
+                                }`}
+                            >
+                                <div className={styles.highlightTextCol}>
+                                    <h3 className={styles.highlightTitle}>
+                                        {item.subheading}
+                                    </h3>
+                                    <p className={styles.highlightBody}>{item.body}</p>
                                 </div>
+                                {item.imageSrc && (
+                                    <div className={styles.highlightMediaCol}>
+                                        <div className={styles.highlightFrame}>
+                                            <Image
+                                                src={item.imageSrc}
+                                                alt={`${project.title} — ${item.subheading}`}
+                                                fill
+                                                sizes="(max-width: 760px) 100vw, 58vw"
+                                                className={styles.image}
+                                            />
+                                        </div>
+                                    </div>
+                                )}
                             </div>
+                        ))}
+                    </div>
+                </section>
+            )}
 
-                            <div className="mt-8 pt-6 border-t border-[var(--glass-border)]">
-                                <Link
-                                    href="/contact"
-                                    className="btn-primary w-full justify-center"
-                                >
+            {/* 6. Project credits (Client, Collaborators, Awards, Press where available) */}
+            {creditItems.length > 0 && (
+                <section
+                    className={`${styles.container} ${styles.creditsSection}`}
+                    aria-labelledby="credits-heading"
+                >
+                    <div className={styles.creditsGrid}>
+                        <div className={styles.creditsHeaderCol}>
+                            <h2 id="credits-heading" className={styles.sectionLabel}>
+                                Project Credits
+                            </h2>
+                            <div className={styles.inquireWrap}>
+                                <Link href="/contact" className="btn-primary text-sm">
                                     Inquire About This Project
                                 </Link>
                             </div>
                         </div>
+                        <div className={styles.creditsListCol}>
+                            <div className={styles.creditsRows}>
+                                {creditItems.map((item) => (
+                                    <div key={item.label} className={styles.creditItem}>
+                                        <p className={styles.creditLabel}>{item.label}</p>
+                                        <p className={styles.creditValue}>{item.value}</p>
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
                     </div>
-                </div>
-            </section>
+                </section>
+            )}
 
-            {/* Related Projects */}
+            {/* 7. Related Projects as linked image cards */}
             {relatedProjects.length > 0 && (
-                <section className="container px-[10px] sm:px-10 mt-14 sm:mt-20">
-                    <div className="flex items-center justify-between mb-8">
-                        <h2 className="text-2xl font-bold text-[var(--text-primary)]">
+                <section
+                    className={`${styles.container} ${styles.relatedSection}`}
+                    aria-labelledby="related-heading"
+                >
+                    <div className={styles.relatedHeader}>
+                        <h2 id="related-heading" className={styles.relatedHeading}>
                             Related Projects
                         </h2>
-                        <Link
-                            href="/projects"
-                            className="text-[var(--primary-accent)] hover:underline"
-                        >
-                            View All
+                        <Link href="/projects" className={styles.viewAllLink}>
+                            View All Projects
                         </Link>
                     </div>
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div className={styles.relatedGrid}>
                         {relatedProjects.map((related) => (
                             <Link
                                 key={related.id}
                                 href={`/projects/${related.id}`}
-                                className="group card overflow-hidden"
+                                className={styles.relatedCard}
                             >
-                                <div className="relative aspect-[4/3] overflow-hidden">
+                                <div className={styles.relatedFrame}>
                                     <Image
                                         src={related.image_url}
                                         alt={related.title}
                                         fill
-                                        className="object-cover transition-transform duration-500 group-hover:scale-110"
+                                        sizes="(max-width: 760px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                                        className={styles.image}
                                     />
                                 </div>
-                                <div className="p-4">
-                                    <h3 className="font-bold text-[var(--text-primary)] group-hover:text-[var(--primary-accent)] transition-colors">
-                                        {related.title}
-                                    </h3>
-                                    <p className="text-sm text-[var(--text-secondary)] mt-1">
-                                        {related.category?.name}
+                                <h3 className={styles.relatedTitle}>{related.title}</h3>
+                                {related.category?.name && (
+                                    <p className={styles.relatedMeta}>
+                                        {related.category.name}
                                     </p>
-                                </div>
+                                )}
                             </Link>
                         ))}
                     </div>
