@@ -141,31 +141,31 @@
   grid-column: span 12 / span 12;
 }
 
-/* Reference: col-md-8.even -> margin: 0px 0px 128px, padding: 0px 128px 0px 0px */
+/* Reference: col-md-8.even -> margin: 0px 0px 128px, padding: 0px 128px 0px 12px */
 .spanWideLeft {
   grid-column: span 8 / span 8;
   margin: 0 0 128px;
-  padding: 0 128px 0 0;
+  padding: 0 128px 0 12px;
 }
 
-/* Reference: col-md-4.odd -> margin: 256px 0px 128px, padding: 0px 0px 0px 32px */
+/* Reference: col-md-4.odd -> margin: 256px 0px 128px, padding: 0px 12px 0px 32px */
 .spanNarrowRight {
   grid-column: span 4 / span 4;
   margin: 256px 0 128px;
-  padding: 0 0 0 32px;
+  padding: 0 12px 0 32px;
 }
 
-/* Mirrored pair for visual balance on alternating rows */
+/* Mirrored pair matching the reference full-page rhythm */
 .spanNarrowLeft {
   grid-column: span 4 / span 4;
   margin: 256px 0 128px;
-  padding: 0 32px 0 0;
+  padding: 0 32px 0 12px;
 }
 
 .spanWideRight {
   grid-column: span 8 / span 8;
   margin: 0 0 128px;
-  padding: 0 0 0 128px;
+  padding: 0 12px 0 128px;
 }
 
 .projectLink {
